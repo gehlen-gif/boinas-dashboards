@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard Comercial · ARAUJO · Boinas 2025–2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d1117;--s1:#161b27;--s2:#1c2333;--s3:#212d40;
+  --b1:#1e2d45;--b2:#2a3f5f;
+  --t1:#e6edf3;--t2:#8b949e;--t3:#484f58;
+  --bl:#58a6ff;--bl-l:rgba(88,166,255,.15);
+  --gr:#3fb950;--gr-l:rgba(63,185,80,.14);
+  --rd:#f85149;--rd-l:rgba(248,81,73,.14);
+  --am:#d29922;--am-l:rgba(210,153,34,.15);
+  --pu:#bc8cff;--cy:#39d0d8;
+  font-family:"Inter",sans-serif;font-size:13px;
+}
+html,body{height:100%;background:var(--bg);color:var(--t1)}
+.shell{display:flex;height:100vh;overflow:hidden}
+.sb{width:218px;min-width:218px;background:var(--s1);border-right:1px solid var(--b1);display:flex;flex-direction:column;overflow-y:auto}
+.sb::-webkit-scrollbar{width:3px}.sb::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
+.sb-logo{padding:15px 14px 11px;border-bottom:1px solid var(--b1)}
+.sb-brand{font-size:13px;font-weight:700;color:var(--t1)}.sb-sub{font-size:9px;color:var(--t3);margin-top:2px;font-family:"JetBrains Mono",monospace}
+.sb-hd{padding:11px 12px 3px;font-size:9px;font-weight:600;color:var(--t3);letter-spacing:.1em;text-transform:uppercase}
+.f{padding:0 10px 7px}.f label{font-size:10px;color:var(--t2);display:block;margin-bottom:2px}
+.f select{width:100%;background:var(--s2);border:1px solid var(--b1);color:var(--t1);border-radius:5px;padding:5px 7px;font-size:11px;font-family:"Inter",sans-serif;cursor:pointer;appearance:none;outline:none}
+.f select:focus{border-color:var(--bl)}
+.sb-btns{padding:6px 10px 12px;display:flex;flex-direction:column;gap:5px;margin-top:auto}
+.btn{padding:7px 10px;border-radius:6px;font-size:11px;font-weight:500;cursor:pointer;font-family:"Inter",sans-serif;border:none;transition:.12s}
+.btn-p{background:var(--bl);color:#0d1117}.btn-p:hover{opacity:.85}
+.btn-g{background:transparent;border:1px solid var(--b2);color:var(--t2)}.btn-g:hover{border-color:var(--t2);color:var(--t1)}
+.sb-foot{padding:8px 12px;font-size:9px;color:var(--t3);border-top:1px solid var(--b1);line-height:1.6;white-space:pre-line}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{background:var(--s1);border-bottom:1px solid var(--b1);padding:11px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;gap:12px}
+.tb-title{font-size:14px;font-weight:700;letter-spacing:-.3px}.tb-meta{font-size:9px;color:var(--t3);font-family:"JetBrains Mono",monospace;margin-top:2px}
+.nav{display:flex;gap:2px}
+.nb{padding:5px 12px;border-radius:5px;font-size:11px;font-weight:500;cursor:pointer;color:var(--t2);transition:.1s;border:1px solid transparent;background:transparent}
+.nb:hover{color:var(--t1);background:var(--s2)}.nb.on{background:var(--s3);color:var(--t1);border-color:var(--b2)}
+.content{flex:1;overflow-y:auto;padding:16px 20px}
+.content::-webkit-scrollbar{width:4px}.content::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
+.pg{display:none}.pg.on{display:block}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px;margin-bottom:14px}
+.kc{background:var(--s1);border:1px solid var(--b1);border-radius:12px;padding:13px 14px;position:relative;overflow:hidden}
+.kc::before{content:"";position:absolute;top:0;left:0;right:0;height:2px}
+.kc.bl::before{background:var(--bl)}.kc.gr::before{background:var(--gr)}.kc.rd::before{background:var(--rd)}.kc.am::before{background:var(--am)}.kc.pu::before{background:var(--pu)}.kc.cy::before{background:var(--cy)}
+.kc-l{font-size:9px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.kc-v{font-size:20px;font-weight:700;letter-spacing:-.5px;line-height:1;color:var(--t1)}
+.kc-s{font-size:9px;color:var(--t3);margin-top:4px}
+.pill{display:inline-flex;padding:2px 6px;border-radius:20px;font-size:9px;font-weight:600;margin-top:4px}
+.pill.up{background:var(--gr-l);color:var(--gr)}.pill.dn{background:var(--rd-l);color:var(--rd)}.pill.nu{background:rgba(139,148,158,.1);color:var(--t2)}
+.gg{display:grid;gap:12px;margin-bottom:12px}
+.gg.c2{grid-template-columns:1fr 1fr}.gg.c21{grid-template-columns:2fr 1fr}.gg.c12{grid-template-columns:1fr 2fr}
+.panel{background:var(--s1);border:1px solid var(--b1);border-radius:12px;padding:14px 16px}
+.pt{font-size:9px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.ptag{font-size:8px;padding:1px 6px;border-radius:20px;background:var(--s3);color:var(--t3);font-weight:400;text-transform:none;letter-spacing:0}
+.cbox{position:relative;width:100%}
+.rl{display:flex;flex-direction:column;gap:3px;max-height:340px;overflow-y:auto}
+.rl::-webkit-scrollbar{width:3px}.rl::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
+.ri{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:6px;background:var(--s2)}
+.ri-n{font-size:9px;font-family:"JetBrains Mono",monospace;color:var(--t3);min-width:14px;text-align:right;flex-shrink:0}
+.ri-body{flex:1;min-width:0}
+.ri-name{font-size:11px;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ri-sub{font-size:9px;color:var(--t3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ri-bar{width:52px;background:var(--s3);border-radius:2px;height:3px;flex-shrink:0}
+.ri-fill{height:3px;border-radius:2px}
+.ri-val{font-size:10px;font-family:"JetBrains Mono",monospace;min-width:76px;text-align:right;flex-shrink:0}
+.ri-val.up{color:var(--gr)}.ri-val.dn{color:var(--rd)}
+.dw{display:flex;align-items:center;gap:12px;padding-top:4px}
+.dl{display:flex;flex-direction:column;gap:5px;flex:1}
+.dlr{display:flex;align-items:center;gap:6px}
+.dld{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dln{flex:1;color:var(--t2);font-size:10px}
+.dlv{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--t1)}
+.dlp{color:var(--t3);font-size:9px;margin-left:2px}
+.stabs{display:flex;gap:3px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--b1)}
+.stab{padding:4px 10px;border-radius:5px;font-size:10px;cursor:pointer;color:var(--t3);background:transparent;border:none;font-family:"Inter",sans-serif}
+.stab:hover{color:var(--t2);background:var(--s2)}.stab.on{background:var(--s2);color:var(--t1);font-weight:500}
+.ssec{display:none}.ssec.on{display:block}
+.tw{overflow:auto;max-height:420px;border-radius:8px}
+.tw::-webkit-scrollbar{width:3px;height:3px}.tw::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
+table.dt{width:100%;border-collapse:collapse;font-size:11px}
+table.dt th{font-size:9px;font-weight:600;color:var(--t3);letter-spacing:.05em;text-transform:uppercase;padding:6px 9px;border-bottom:1px solid var(--b1);white-space:nowrap;cursor:pointer;user-select:none;text-align:left;position:sticky;top:0;background:var(--s1)}
+table.dt th:hover{color:var(--t2)}
+table.dt td{padding:6px 9px;border-bottom:1px solid rgba(30,45,69,.8);white-space:nowrap}
+table.dt tr:hover td{background:var(--s2)}
+.nr{text-align:right;font-family:"JetBrains Mono",monospace}
+.gn{color:var(--gr)}.rdt{color:var(--rd)}
+.sp-s{display:inline-flex;padding:1px 6px;border-radius:20px;font-size:8px;font-weight:700;letter-spacing:.05em}
+.sp-s.cr{background:var(--gr-l);color:var(--gr)}.sp-s.qu{background:var(--rd-l);color:var(--rd)}
+.sp-s.nv{background:var(--bl-l);color:var(--bl)}.sp-s.in{background:rgba(72,79,88,.18);color:var(--t3)}.sp-s.es{background:var(--am-l);color:var(--am)}
+.pk-row{display:flex;gap:9px;margin-bottom:10px}
+.pk{background:var(--s2);border-radius:7px;padding:9px 13px;flex:1;text-align:center}
+.pk-val{font-size:18px;font-weight:700;color:var(--bl)}.pk-lbl{font-size:9px;color:var(--t3);margin-top:2px}
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px;margin-bottom:12px}
+.ic{background:var(--s1);border:1px solid var(--b1);border-left:3px solid;border-radius:0 8px 8px 0;padding:10px 13px}
+.ic.op{border-left-color:var(--gr)}.ic.ri{border-left-color:var(--rd)}.ic.tr{border-left-color:var(--bl)}.ic.wa{border-left-color:var(--am)}
+.ic-t{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.ic.op .ic-t{color:var(--gr)}.ic.ri .ic-t{color:var(--rd)}.ic.tr .ic-t{color:var(--bl)}.ic.wa .ic-t{color:var(--am)}
+.ic-b{font-size:11px;color:var(--t2);line-height:1.55}.ic-b strong{color:var(--t1)}
+@media(max-width:800px){.sb{display:none}.gg.c2,.gg.c21,.gg.c12{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="shell">
+<aside class="sb">
+  <div class="sb-logo"><div class="sb-brand">Boinas · Comercial</div><div class="sb-sub">Jan–Mai 2025 vs 2026</div></div>
+  <div class="sb-hd">Filtros</div>
+  <div class="f"><label>Representante</label><select id="fRep"><option value="">Todos</option></select></div>
+  <div class="f"><label>Status do cliente</label>
+    <select id="fSt"><option value="">Todos</option><option>Crescimento</option><option>Queda</option><option>Novo</option><option>Inativo</option></select></div>
+  <div class="f"><label>Estado (UF)</label><select id="fUF"><option value="">Todos</option></select></div>
+  <div class="f"><label>Linha de produto</label><select id="fLin"><option value="">Todas</option></select></div>
+  <div class="f"><label>Sub-grupo</label><select id="fSG"><option value="">Todos</option></select></div>
+  <div class="f"><label>Legenda</label><select id="fLeg"><option value="">Todas</option><option>Potencial</option><option>Deficitário</option></select></div>
+  <div class="sb-btns">
+    <button class="btn btn-p" onclick="applyF()">Aplicar filtros</button>
+    <button class="btn btn-g" onclick="resetF()">Limpar filtros</button>
+  </div>
+  <div class="sb-foot" id="sb-foot">Sem filtros ativos&#10;&#10;Excluído: Grupo Medical (ON)</div>
+</aside>
+<div class="main">
+  <div class="topbar">
+    <div><div class="tb-title">Dashboard Comercial · ARAUJO</div><div class="tb-meta" id="tb-meta">Jan–Mai 2025 vs 2026 · Base completa</div></div>
+    <div class="nav">
+      <div class="nb on" onclick="goP('visao',this)">Visão Geral</div>
+      <div class="nb" onclick="goP('clientes',this)">Clientes</div>
+      <div class="nb" onclick="goP('produtos',this)">Produtos</div>
+      <div class="nb" onclick="goP('insights',this)">Insights</div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="pg on" id="pg-visao">
+      <div class="kgrid" id="kgrid"></div>
+      <div class="gg c21">
+        <div class="panel"><div class="pt">Faturamento mensal <span class="ptag" id="pt-tag">Jan–Mai</span></div>
+          <div class="cbox" style="height:200px"><canvas id="cMensal"></canvas></div></div>
+        <div class="panel"><div class="pt">Status da carteira</div>
+          <div class="dw"><div class="cbox" style="width:130px;height:130px;flex-shrink:0"><canvas id="cDonut"></canvas></div>
+          <div class="dl" id="dl"></div></div></div>
+      </div>
+      <div class="gg c2">
+        <div class="panel"><div class="pt">Por representante <span class="ptag">Jan–Mai</span></div>
+          <div class="cbox" style="height:200px"><canvas id="cRep"></canvas></div></div>
+        <div class="panel"><div class="pt">Por linha de produto <span class="ptag">Jan–Mai</span></div>
+          <div class="cbox" style="height:200px"><canvas id="cLinha"></canvas></div></div>
+      </div>
+    </div>
+    <div class="pg" id="pg-clientes">
+      <div class="stabs">
+        <button class="stab on" onclick="ss('c','cresc',this)">Crescimento</button>
+        <button class="stab" onclick="ss('c','queda',this)">Queda</button>
+        <button class="stab" onclick="ss('c','pareto',this)">Pareto 80/20</button>
+        <button class="stab" onclick="ss('c','tab',this)">Tabela Completa</button>
+      </div>
+      <div class="ssec on" id="c-cresc"><div class="panel"><div class="pt">Top 20 — Maior crescimento (Jan–Mai)</div><div class="rl" id="rl-cc"></div></div></div>
+      <div class="ssec" id="c-queda"><div class="panel"><div class="pt">Top 20 — Maior queda (Jan–Mai)</div><div class="rl" id="rl-cq"></div></div></div>
+      <div class="ssec" id="c-pareto"><div class="panel"><div class="pt">Pareto — concentração de faturamento 2026</div>
+        <div class="pk-row" id="pk-row"></div><div class="cbox" style="height:250px"><canvas id="cPareto"></canvas></div></div></div>
+      <div class="ssec" id="c-tab"><div class="panel"><div class="pt">Grupos de clientes <span class="ptag" id="ccnt">—</span></div>
+        <div class="tw"><table class="dt"><thead><tr>
+          <th onclick="srt(this,0)">Grupo</th><th onclick="srt(this,1)">Rep</th><th onclick="srt(this,2)">UF</th>
+          <th onclick="srt(this,3)" class="nr">Fat 2025</th><th onclick="srt(this,4)" class="nr">Fat 2026</th>
+          <th onclick="srt(this,5)" class="nr">Var R$</th><th onclick="srt(this,6)" class="nr">Var %</th>
+          <th>Status</th><th onclick="srt(this,8)" class="nr">Ped 25</th><th onclick="srt(this,9)" class="nr">Ped 26</th>
+        </tr></thead><tbody id="ctb"></tbody></table></div></div></div>
+    </div>
+    <div class="pg" id="pg-produtos">
+      <div class="stabs">
+        <button class="stab on" onclick="ss('p','rank',this)">Top Subgrupos</button>
+        <button class="stab" onclick="ss('p','cresc',this)">Crescimento</button>
+        <button class="stab" onclick="ss('p','queda',this)">Queda</button>
+        <button class="stab" onclick="ss('p','mix',this)">Mix & UF</button>
+      </div>
+      <div class="ssec on" id="p-rank"><div class="gg c12">
+        <div class="panel"><div class="pt">Top 25 — Fat 2026</div><div class="rl" id="rl-sr"></div></div>
+        <div class="panel"><div class="pt">Subgrupos — Faturamento <span class="ptag">Jan–Mai</span></div>
+          <div class="cbox" style="height:380px"><canvas id="cSGR"></canvas></div></div></div></div>
+      <div class="ssec" id="p-cresc"><div class="gg c12">
+        <div class="panel"><div class="pt">Top 20 em crescimento</div><div class="rl" id="rl-sc"></div></div>
+        <div class="panel"><div class="pt">Crescimento R$ por subgrupo</div>
+          <div class="cbox" style="height:380px"><canvas id="cSGC"></canvas></div></div></div></div>
+      <div class="ssec" id="p-queda"><div class="gg c12">
+        <div class="panel"><div class="pt">Top 20 em queda</div><div class="rl" id="rl-sq"></div></div>
+        <div class="panel"><div class="pt">Queda R$ por subgrupo</div>
+          <div class="cbox" style="height:380px"><canvas id="cSGQ"></canvas></div></div></div></div>
+      <div class="ssec" id="p-mix"><div class="gg c2">
+        <div class="panel"><div class="pt">Evolução do mix médio</div>
+          <div class="cbox" style="height:190px"><canvas id="cMix"></canvas></div>
+          <div style="display:flex;gap:8px;margin-top:10px" id="mkpis"></div></div>
+        <div class="panel"><div class="pt">Faturamento por UF <span class="ptag">Top 12 · Jan–Mai</span></div>
+          <div class="cbox" style="height:240px"><canvas id="cUF"></canvas></div></div></div></div>
+    </div>
+    <div class="pg" id="pg-insights">
+      <div class="igrid" id="igrid"></div>
+      <div class="gg c2">
+        <div class="panel"><div class="pt">Clientes em risco <span class="ptag" id="rcnt">—</span></div><div class="rl" id="rl-ri"></div></div>
+        <div class="panel"><div class="pt">Maiores oportunidades <span class="ptag" id="ocnt">—</span></div><div class="rl" id="rl-op"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+const D={"rep_name": "ARAUJO", "kpi": {"fat25_total": 2139871.02, "fat25_janmai": 977665.6499999998, "fat26_janmai": 1006256.55, "n_grupos_25": 27, "n_grupos_26": 41, "novos": 15, "perdidos": 1, "crescimento": 8, "queda": 18, "mix25": 15.0, "mix26": 13.2}, "fat_mes_25": {"1": 92557.44, "2": 62596.17, "3": 109698.09, "4": 63990.52, "5": 117834.28, "6": 78485.83, "7": 123758.78, "8": 79062.52, "9": 66737.66, "10": 78606.76, "11": 66469.45, "12": 37868.13}, "fat_mes_26": {"1": 195381.02, "2": 125518.26, "3": 222585.08, "4": 250675.39, "5": 212096.8}, "fat_lin_25": {"BEAUTY": 21662.33354317389, "HEALTH": 106105.3504167266, "HOME": 819057.8580132623, "ORTHO": 3722.48716222644, "PEÇA": 24772.36466278859, "SEM LINHA": 2345.2562018221465}, "fat_lin_26": {"BEAUTY": 17637.080253989745, "HEALTH": 233509.00642823492, "HOME": 704211.3240775357, "ORTHO": 39245.91663703509, "PEÇA": 7117.91232384067, "SEM LINHA": 4535.310279363888}, "rep_sum": [{"rep": "ARAUJO", "f25": 977665.6499999999, "f26": 1006256.55}], "uf_sum": [{"UF": "TO", "f25": 538022.7899999999, "f26": 485391.37000000005}, {"UF": "GO", "f25": 318002.31, "f26": 415022.06}, {"UF": "DF", "f25": 117434.22999999997, "f26": 102242.36}, {"UF": "SP", "f25": 4206.32, "f26": 3600.76}], "mix_evol": [{"ano": 2025, "mes": 1, "avg": 7.36}, {"ano": 2025, "mes": 2, "avg": 7.86}, {"ano": 2025, "mes": 3, "avg": 6.94}, {"ano": 2025, "mes": 4, "avg": 7.82}, {"ano": 2025, "mes": 5, "avg": 9.14}, {"ano": 2026, "mes": 1, "avg": 7.9}, {"ano": 2026, "mes": 2, "avg": 6.0}, {"ano": 2026, "mes": 3, "avg": 7.75}, {"ano": 2026, "mes": 4, "avg": 8.0}, {"ano": 2026, "mes": 5, "avg": 8.21}], "sg_rank": [{"sg": "CADEIRA DE RODAS D400", "lin": "HOME", "f25": 62709.938502310455, "f26": 68601.04353693438, "qty25": 78.0, "qty26": 108.0, "var_fat": 5891.105034623921, "var_qty": 30.0, "var_pct": 9.4}, {"sg": "CADEIRA DE RODAS D100 POP", "lin": "HOME", "f25": 12628.695227165477, "f26": 65673.65589662014, "qty25": 35.0, "qty26": 188.0, "var_fat": 53044.96066945467, "var_qty": 153.0, "var_pct": 420.0}, {"sg": "CADEIRA DE RODAS D100", "lin": "HOME", "f25": 37799.63153012624, "f26": 57744.15784507406, "qty25": 68.0, "qty26": 133.0, "var_fat": 19944.526314947827, "var_qty": 65.0, "var_pct": 52.8}, {"sg": "COLCHAO AIR PLUS", "lin": "HOME", "f25": 80832.01083973018, "f26": 51715.75522407314, "qty25": 605.0, "qty26": 400.0, "var_fat": -29116.255615657043, "var_qty": -205.0, "var_pct": -36.0}, {"sg": "CAMA 2 MOVIMENTOS DX2", "lin": "HOME", "f25": 33619.37283442319, "f26": 44489.163848044394, "qty25": 31.0, "qty26": 46.0, "var_fat": 10869.791013621201, "var_qty": 15.0, "var_pct": 32.3}, {"sg": "CADEIRA DE RODAS D1000", "lin": "HOME", "f25": 20388.99460875316, "f26": 39095.586260079166, "qty25": 3.0, "qty26": 8.0, "var_fat": 18706.591651326005, "var_qty": 5.0, "var_pct": 91.7}, {"sg": "CADEIRA HIG D30", "lin": "HOME", "f25": 34201.20475964936, "f26": 38656.419652190976, "qty25": 210.0, "qty26": 308.0, "var_fat": 4455.214892541619, "var_qty": 98.0, "var_pct": 13.0}, {"sg": "MONITOR DE BRAÇO COM VOZ", "lin": "HEALTH", "f25": 12214.458767043787, "f26": 33024.18907401474, "qty25": 118.0, "qty26": 380.0, "var_fat": 20809.730306970956, "var_qty": 262.0, "var_pct": 170.4}, {"sg": "OXIMETRO SEM ALARME", "lin": "HEALTH", "f25": 9861.02620040967, "f26": 31674.246683883663, "qty25": 184.0, "qty26": 700.0, "var_fat": 21813.220483473993, "var_qty": 516.0, "var_pct": 221.2}, {"sg": "CADEIRA DE RODAS D800", "lin": "HOME", "f25": 73620.7569273999, "f26": 31562.95956327717, "qty25": 19.0, "qty26": 8.0, "var_fat": -42057.79736412273, "var_qty": -11.0, "var_pct": -57.1}, {"sg": "CADEIRA MOTORIZADA EM AÇO D750", "lin": "HOME", "f25": 2845.183633404175, "f26": 30330.955567938272, "qty25": 1.0, "qty26": 13.0, "var_fat": 27485.771934534096, "var_qty": 12.0, "var_pct": 966.0}, {"sg": "FITA KO", "lin": "HEALTH", "f25": 7566.420344695597, "f26": 29274.8604212849, "qty25": 316.0, "qty26": 2080.0, "var_fat": 21708.4400765893, "var_qty": 1764.0, "var_pct": 286.9}, {"sg": "ASPIRAMED", "lin": "HEALTH", "f25": 30360.0546719909, "f26": 27454.257210616517, "qty25": 71.0, "qty26": 81.0, "var_fat": -2905.7974613743827, "var_qty": 10.0, "var_pct": -9.6}, {"sg": "ANDADOR D10", "lin": "HOME", "f25": 21516.03151429658, "f26": 23111.872850263117, "qty25": 166.0, "qty26": 272.0, "var_fat": 1595.8413359665356, "var_qty": 106.0, "var_pct": 7.4}, {"sg": "CAMA 3 MOVIMENTOS DX3", "lin": "HOME", "f25": 62234.88961680106, "f26": 22879.952277304197, "qty25": 23.0, "qty26": 10.0, "var_fat": -39354.937339496864, "var_qty": -13.0, "var_pct": -63.2}, {"sg": "MULETA AXILAR D7", "lin": "HOME", "f25": 16986.596379137492, "f26": 21992.799051512506, "qty25": 310.0, "qty26": 470.0, "var_fat": 5006.202672375013, "var_qty": 160.0, "var_pct": 29.5}, {"sg": "GUINCHO D5000", "lin": "HOME", "f25": 24340.55249756328, "f26": 21306.896099882506, "qty25": 10.0, "qty26": 11.0, "var_fat": -3033.656397680774, "var_qty": 1.0, "var_pct": -12.5}, {"sg": "CADEIRA DE RODAS D700", "lin": "HOME", "f25": 17669.20865732432, "f26": 18214.953593353403, "qty25": 10.0, "qty26": 13.0, "var_fat": 545.7449360290811, "var_qty": 3.0, "var_pct": 3.1}, {"sg": "CADEIRA DE RODAS D600", "lin": "HOME", "f25": 53294.507587511915, "f26": 17013.987445937855, "qty25": 51.0, "qty26": 27.0, "var_fat": -36280.52014157406, "var_qty": -24.0, "var_pct": -68.1}, {"sg": "CADEIRA DE RODAS D600 POP T44", "lin": "HOME", "f25": 0.0, "f26": 15991.502360802217, "qty25": 0.0, "qty26": 28.0, "var_fat": 15991.502360802217, "var_qty": 28.0, "var_pct": 0.0}, {"sg": "CADEIRA HIG D40", "lin": "HOME", "f25": 23403.506573351435, "f26": 15927.565468803377, "qty25": 100.0, "qty26": 90.0, "var_fat": -7475.941104548057, "var_qty": -10.0, "var_pct": -31.9}, {"sg": "BALANÇA DIGITAL", "lin": "HEALTH", "f25": 352.29181151371154, "f26": 15866.576382530116, "qty25": 10.0, "qty26": 545.0, "var_fat": 15514.284571016406, "var_qty": 535.0, "var_pct": 4403.8}, {"sg": "CADEIRA DE RODAS D900", "lin": "HOME", "f25": 24272.101870359445, "f26": 15558.370640288735, "qty25": 5.0, "qty26": 3.0, "var_fat": -8713.73123007071, "var_qty": -2.0, "var_pct": -35.9}, {"sg": "CADEIRA HIG D60", "lin": "HOME", "f25": 36010.33440374316, "f26": 14335.756892535514, "qty25": 75.0, "qty26": 29.0, "var_fat": -21674.577511207644, "var_qty": -46.0, "var_pct": -60.2}, {"sg": "BOTA PNEUMATICA AIR RECOVERY", "lin": "HEALTH", "f25": 6013.431032800273, "f26": 14107.203075808626, "qty25": 2.0, "qty26": 5.0, "var_fat": 8093.772043008353, "var_qty": 3.0, "var_pct": 134.6}], "sg_cresc": [{"sg": "CADEIRA DE RODAS D100 POP", "lin": "HOME", "f25": 12628.695227165477, "f26": 65673.65589662014, "qty25": 35.0, "qty26": 188.0, "var_fat": 53044.96066945467, "var_qty": 153.0, "var_pct": 420.0}, {"sg": "CADEIRA MOTORIZADA EM AÇO D750", "lin": "HOME", "f25": 2845.183633404175, "f26": 30330.955567938272, "qty25": 1.0, "qty26": 13.0, "var_fat": 27485.771934534096, "var_qty": 12.0, "var_pct": 966.0}, {"sg": "OXIMETRO SEM ALARME", "lin": "HEALTH", "f25": 9861.02620040967, "f26": 31674.246683883663, "qty25": 184.0, "qty26": 700.0, "var_fat": 21813.220483473993, "var_qty": 516.0, "var_pct": 221.2}, {"sg": "FITA KO", "lin": "HEALTH", "f25": 7566.420344695597, "f26": 29274.8604212849, "qty25": 316.0, "qty26": 2080.0, "var_fat": 21708.4400765893, "var_qty": 1764.0, "var_pct": 286.9}, {"sg": "MONITOR DE BRAÇO COM VOZ", "lin": "HEALTH", "f25": 12214.458767043787, "f26": 33024.18907401474, "qty25": 118.0, "qty26": 380.0, "var_fat": 20809.730306970956, "var_qty": 262.0, "var_pct": 170.4}, {"sg": "CADEIRA DE RODAS D100", "lin": "HOME", "f25": 37799.63153012624, "f26": 57744.15784507406, "qty25": 68.0, "qty26": 133.0, "var_fat": 19944.526314947827, "var_qty": 65.0, "var_pct": 52.8}, {"sg": "CADEIRA DE RODAS D1000", "lin": "HOME", "f25": 20388.99460875316, "f26": 39095.586260079166, "qty25": 3.0, "qty26": 8.0, "var_fat": 18706.591651326005, "var_qty": 5.0, "var_pct": 91.7}, {"sg": "CAMA 2 MOVIMENTOS DX2", "lin": "HOME", "f25": 33619.37283442319, "f26": 44489.163848044394, "qty25": 31.0, "qty26": 46.0, "var_fat": 10869.791013621201, "var_qty": 15.0, "var_pct": 32.3}, {"sg": "BOTA PNEUMATICA AIR RECOVERY", "lin": "HEALTH", "f25": 6013.431032800273, "f26": 14107.203075808626, "qty25": 2.0, "qty26": 5.0, "var_fat": 8093.772043008353, "var_qty": 3.0, "var_pct": 134.6}, {"sg": "TERMOMETRO CLINICO", "lin": "HEALTH", "f25": 1533.1397169662266, "f26": 9260.353469599471, "qty25": 170.0, "qty26": 1260.0, "var_fat": 7727.213752633244, "var_qty": 1090.0, "var_pct": 504.0}, {"sg": "NEBULIZADOR MESH", "lin": "HEALTH", "f25": 3838.7946138636676, "f26": 11221.147124916362, "qty25": 16.0, "qty26": 116.0, "var_fat": 7382.352511052695, "var_qty": 100.0, "var_pct": 192.3}, {"sg": "MONITOR DE PULSO", "lin": "HEALTH", "f25": 4077.010763034501, "f26": 11044.448379668645, "qty25": 60.0, "qty26": 216.0, "var_fat": 6967.437616634144, "var_qty": 156.0, "var_pct": 170.9}, {"sg": "BOMBA TIRA LEITE ELETRICA", "lin": "HEALTH", "f25": 3614.7949687291584, "f26": 10549.990273064468, "qty25": 28.0, "qty26": 104.0, "var_fat": 6935.19530433531, "var_qty": 76.0, "var_pct": 191.9}, {"sg": "CADEIRA DE RODAS D400", "lin": "HOME", "f25": 62709.938502310455, "f26": 68601.04353693438, "qty25": 78.0, "qty26": 108.0, "var_fat": 5891.105034623921, "var_qty": 30.0, "var_pct": 9.4}, {"sg": "CADEIRA DE RODAS D500", "lin": "HOME", "f25": 3802.5042100432856, "f26": 9668.488197070663, "qty25": 3.0, "qty26": 11.0, "var_fat": 5865.983987027377, "var_qty": 8.0, "var_pct": 154.3}, {"sg": "MULETA AXILAR D7", "lin": "HOME", "f25": 16986.596379137492, "f26": 21992.799051512506, "qty25": 310.0, "qty26": 470.0, "var_fat": 5006.202672375013, "var_qty": 160.0, "var_pct": 29.5}, {"sg": "UMIDIFICADOR POP", "lin": "HEALTH", "f25": 3324.4289618064554, "f26": 7825.567686079354, "qty25": 40.0, "qty26": 128.0, "var_fat": 4501.138724272898, "var_qty": 88.0, "var_pct": 135.4}, {"sg": "CADEIRA HIG D30", "lin": "HOME", "f25": 34201.20475964936, "f26": 38656.419652190976, "qty25": 210.0, "qty26": 308.0, "var_fat": 4455.214892541619, "var_qty": 98.0, "var_pct": 13.0}, {"sg": "TERMOMETRO INFRAVERMELHO", "lin": "HEALTH", "f25": 1741.4402265684944, "f26": 5566.483466081911, "qty25": 24.0, "qty26": 132.0, "var_fat": 3825.043239513416, "var_qty": 108.0, "var_pct": 219.6}, {"sg": "SEM SUBGRUPO", "lin": "SEM LINHA", "f25": 2345.2562018221465, "f26": 4535.310279363888, "qty25": 77.0, "qty26": 132.0, "var_fat": 2190.0540775417417, "var_qty": 55.0, "var_pct": 93.4}], "sg_queda": [{"sg": "CADEIRA DE RODAS D800", "lin": "HOME", "f25": 73620.7569273999, "f26": 31562.95956327717, "qty25": 19.0, "qty26": 8.0, "var_fat": -42057.79736412273, "var_qty": -11.0, "var_pct": -57.1}, {"sg": "CAMA 3 MOVIMENTOS DX3", "lin": "HOME", "f25": 62234.88961680106, "f26": 22879.952277304197, "qty25": 23.0, "qty26": 10.0, "var_fat": -39354.937339496864, "var_qty": -13.0, "var_pct": -63.2}, {"sg": "CADEIRA DE RODAS D600", "lin": "HOME", "f25": 53294.507587511915, "f26": 17013.987445937855, "qty25": 51.0, "qty26": 27.0, "var_fat": -36280.52014157406, "var_qty": -24.0, "var_pct": -68.1}, {"sg": "COLCHAO AIR PLUS", "lin": "HOME", "f25": 80832.01083973018, "f26": 51715.75522407314, "qty25": 605.0, "qty26": 400.0, "var_fat": -29116.255615657043, "var_qty": -205.0, "var_pct": -36.0}, {"sg": "CADEIRA HIG D60", "lin": "HOME", "f25": 36010.33440374316, "f26": 14335.756892535514, "qty25": 75.0, "qty26": 29.0, "var_fat": -21674.577511207644, "var_qty": -46.0, "var_pct": -60.2}, {"sg": "POLTRONA DO VOVO ELEVAMED", "lin": "HOME", "f25": 30157.752380376303, "f26": 10330.148676578763, "qty25": 9.0, "qty26": 4.0, "var_fat": -19827.60370379754, "var_qty": -5.0, "var_pct": -65.7}, {"sg": "SEM SUBFAMILIA", "lin": "PEÇA", "f25": 24772.36466278859, "f26": 7117.91232384067, "qty25": 1065.0, "qty26": 489.0, "var_fat": -17654.45233894792, "var_qty": -576.0, "var_pct": -71.3}, {"sg": "CADEIRA HIG D45", "lin": "HOME", "f25": 19553.60699731238, "f26": 7697.384364462712, "qty25": 61.0, "qty26": 25.0, "var_fat": -11856.222632849669, "var_qty": -36.0, "var_pct": -60.6}, {"sg": "CADEIRA DE TRANSFERENCIA D80", "lin": "HOME", "f25": 9141.354188542464, "f26": 0.0, "qty25": 3.0, "qty26": 0.0, "var_fat": -9141.354188542464, "var_qty": -3.0, "var_pct": -100.0}, {"sg": "CADEIRA DE RODAS D900", "lin": "HOME", "f25": 24272.101870359445, "f26": 15558.370640288735, "qty25": 5.0, "qty26": 3.0, "var_fat": -8713.73123007071, "var_qty": -2.0, "var_pct": -35.9}, {"sg": "SCOOTER LB", "lin": "HOME", "f25": 8338.968748821539, "f26": 0.0, "qty25": 2.0, "qty26": 0.0, "var_fat": -8338.968748821539, "var_qty": -2.0, "var_pct": -100.0}, {"sg": "SPACEMED", "lin": "HOME", "f25": 8136.034919400698, "f26": 0.0, "qty25": 1.0, "qty26": 0.0, "var_fat": -8136.034919400698, "var_qty": -1.0, "var_pct": -100.0}, {"sg": "CADEIRA HIG D40", "lin": "HOME", "f25": 23403.506573351435, "f26": 15927.565468803377, "qty25": 100.0, "qty26": 90.0, "var_fat": -7475.941104548057, "var_qty": -10.0, "var_pct": -31.9}, {"sg": "ANDADOR D12", "lin": "HOME", "f25": 8274.445151846636, "f26": 1490.8993747379004, "qty25": 20.0, "qty26": 5.0, "var_fat": -6783.545777108735, "var_qty": -15.0, "var_pct": -82.0}, {"sg": "CADEIRA HIG D65", "lin": "HOME", "f25": 7199.544009157934, "f26": 668.7482084816742, "qty25": 11.0, "qty26": 1.0, "var_fat": -6530.79580067626, "var_qty": -10.0, "var_pct": -90.7}, {"sg": "ANDADOR D14", "lin": "HOME", "f25": 5902.672986605394, "f26": 0.0, "qty25": 9.0, "qty26": 0.0, "var_fat": -5902.672986605394, "var_qty": -9.0, "var_pct": -100.0}, {"sg": "ANDADOR D15", "lin": "HOME", "f25": 4449.051762677497, "f26": 274.4403263555297, "qty25": 5.0, "qty26": 2.0, "var_fat": -4174.611436321968, "var_qty": -3.0, "var_pct": -93.8}, {"sg": "OXIMETRO PEDIÁTRICO", "lin": "HEALTH", "f25": 4201.941712148502, "f26": 979.8875811555636, "qty25": 24.0, "qty26": 8.0, "var_fat": -3222.0541309929386, "var_qty": -16.0, "var_pct": -76.7}, {"sg": "GUINCHO D5000", "lin": "HOME", "f25": 24340.55249756328, "f26": 21306.896099882506, "qty25": 10.0, "qty26": 11.0, "var_fat": -3033.656397680774, "var_qty": 1.0, "var_pct": -12.5}, {"sg": "CADEIRA DE TRANSPORTE D90", "lin": "HOME", "f25": 5712.833367320749, "f26": 2790.843960902344, "qty25": 10.0, "qty26": 13.0, "var_fat": -2921.989406418405, "var_qty": 3.0, "var_pct": -51.1}], "cli_rows": [{"REPRE": "ARAUJO", "grp": "MICROMEDICAL - MATERIAL MEDICO HOSPITALAR EIRELI", "f25": 86019.80999999997, "f26": 6853.260000000002, "var_pct_orig": -0.9203292822897423, "var_rs_orig": -79166.54999999996, "TOP 25": 4.0, "TOP 26": 26.0, "Legenda": "Deficitário", "rep": "ARAUJO", "uf": "DF", "cidade": "BRASÍLIA", "status": "Queda", "PED25": 8, "PED26": 3, "CLI25": 1, "CLI26": 1, "var_rs": -79166.54999999996, "var_pct": -0.9203292822897422}, {"REPRE": "ARAUJO", "grp": "FISIOMED COMERCIO E DISTRIBUIDORA DE PRODUTOS MEDICOS E HOSPITALARES LTDA", "f25": 110671.60999999999, "f26": 46429.579999999994, "var_pct_orig": -0.5804743420647807, "var_rs_orig": -64242.02999999999, "TOP 25": 3.0, "TOP 26": 5.0, "Legenda": "Deficitário", "rep": "ARAUJO", "uf": "TO", "cidade": "GURUPI", "status": "Queda", "PED25": 9, "PED26": 11, "CLI25": 1, "CLI26": 1, "var_rs": -64242.02999999999, "var_pct": -0.5804743420647807}, {"REPRE": "ARAUJO", "grp": "GRUPO JC", "f25": 202598.95999999996, "f26": 253913.39000000007, "var_pct_orig": 0.2532808164464424, "var_rs_orig": 51314.43000000011, "TOP 25": 1.0, "TOP 26": 1.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "TO", "cidade": "PALMAS", "status": "Crescimento", "PED25": 21, "PED26": 43, "CLI25": 2, "CLI26": 2, "var_rs": 51314.43000000011, "var_pct": 0.25328081644644235}, {"REPRE": "ARAUJO", "grp": "GRUPO APROMEDICA", "f25": 63815.71999999999, "f26": 17388.41, "var_pct_orig": -0.7275215260440531, "var_rs_orig": -46427.30999999998, "TOP 25": 5.0, "TOP 26": 17.0, "Legenda": "Deficitário", "rep": "ARAUJO", "uf": "TO", "cidade": "PALMAS", "status": "Queda", "PED25": 5, "PED26": 5, "CLI25": 2, "CLI26": 2, "var_rs": -46427.30999999998, "var_pct": -0.727521526044053}, {"REPRE": "ARAUJO", "grp": "GRUPO FARMATEC", "f25": 38861.43000000001, "f26": 55149.039999999986, "var_pct_orig": 0.4191201919229419, "var_rs_orig": 16287.609999999979, "TOP 25": 8.0, "TOP 26": 3.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "GO", "cidade": "ANÁPOLIS", "status": "Crescimento", "PED25": 7, "PED26": 10, "CLI25": 2, "CLI26": 2, "var_rs": 16287.609999999979, "var_pct": 0.419120191922942}, {"REPRE": "ARAUJO", "grp": "FUNDACAO TIRADENTES", "f25": 18620.649999999998, "f26": 33275.3, "var_pct_orig": 0.7870106575226969, "var_rs_orig": 14654.650000000005, "TOP 25": 14.0, "TOP 26": 10.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "GO", "cidade": "GOIÂNIA", "status": "Crescimento", "PED25": 2, "PED26": 5, "CLI25": 1, "CLI26": 1, "var_rs": 14654.650000000005, "var_pct": 0.7870106575226969}, {"REPRE": "ARAUJO", "grp": "E.S.A. ORTOPEDICA EIRELI", "f25": 56525.850000000006, "f26": 14291.840000000002, "var_pct_orig": -0.7471627582778498, "var_rs_orig": -42234.01, "TOP 25": 6.0, "TOP 26": 20.0, "Legenda": "Deficitário", "rep": "ARAUJO", "uf": "GO", "cidade": "GOIÂNIA", "status": "Queda", "PED25": 5, "PED26": 2, "CLI25": 1, "CLI26": 1, "var_rs": -42234.01, "var_pct": -0.7471627582778498}, {"REPRE": "ARAUJO", "grp": "GRUPO ORTOCOMP", "f25": 14648.180000000002, "f26": 25427.829999999998, "var_pct_orig": 0.7359037095393417, "var_rs_orig": 10779.649999999996, "TOP 25": 16.0, "TOP 26": 13.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "GO", "cidade": "LUZIÂNIA", "status": "Crescimento", "PED25": 5, "PED26": 7, "CLI25": 1, "CLI26": 2, "var_rs": 10779.649999999996, "var_pct": 0.7359037095393417}, {"REPRE": "ARAUJO", "grp": "PRISCILA ROBERTA GODOI ASSIS 71916687172CASA DAS MULETAS", "f25": 7561.32, "f26": 9280.25, "var_pct_orig": 0.22733200023276368, "var_rs_orig": 1718.9300000000003, "TOP 25": 19.0, "TOP 26": 24.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "GO", "cidade": "JATAÍ", "status": "Crescimento", "PED25": 3, "PED26": 2, "CLI25": 1, "CLI26": 1, "var_rs": 1718.9300000000003, "var_pct": 0.22733200023276365}, {"REPRE": "ARAUJO", "grp": "PROMED - PRODUTOS MEDICOS E HOSPITALARESEIRELI", "f25": 3272.2, "f26": 23098.6, "var_pct_orig": 6.059042845791822, "var_rs_orig": 19826.399999999998, "TOP 25": 25.0, "TOP 26": 14.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "GO", "cidade": "ÁGUAS LINDAS DE GOIÁS", "status": "Crescimento", "PED25": 3, "PED26": 6, "CLI25": 1, "CLI26": 1, "var_rs": 19826.399999999998, "var_pct": 6.059042845791821}, {"REPRE": "ARAUJO", "grp": "ORTOPEDIA CASAGRANDE EIRELI", "f25": 2541.5599999999995, "f26": 9296.74, "var_pct_orig": 2.65788728182691, "var_rs_orig": 6755.18, "TOP 25": 26.0, "TOP 26": 22.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "GO", "cidade": "GOIÂNIA", "status": "Crescimento", "PED25": 2, "PED26": 3, "CLI25": 1, "CLI26": 1, "var_rs": 6755.18, "var_pct": 2.65788728182691}, {"REPRE": "ARAUJO", "grp": "CORUMBA HOSPITALAR LTDA", "f25": 950.0500000000001, "f26": 4230.6900000000005, "var_pct_orig": 3.4531235198147465, "var_rs_orig": 3280.6400000000003, "TOP 25": 27.0, "TOP 26": 32.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "GO", "cidade": "PIRES DO RIO", "status": "Crescimento", "PED25": 1, "PED26": 1, "CLI25": 1, "CLI26": 1, "var_rs": 3280.6400000000003, "var_pct": 3.4531235198147465}, {"REPRE": "ARAUJO", "grp": "CBA - COMERCIO DE PRODUTOS HOSPITALARES LTDA", "f25": 0.0, "f26": 45587.799999999996, "var_pct_orig": 1.0, "var_rs_orig": 45587.799999999996, "TOP 25": 28.0, "TOP 26": 6.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "DF", "cidade": "BRASÍLIA", "status": "Novo", "PED25": 0, "PED26": 1, "CLI25": 0, "CLI26": 1, "var_rs": 45587.799999999996, "var_pct": 0.0}, {"REPRE": "ARAUJO", "grp": "ALC DISTRIBUIDORA DE MEDICAMENTOS PERFUMARIA E MATERIAIS HOSPITALARES", "f25": 0.0, "f26": 41400.66, "var_pct_orig": 1.0, "var_rs_orig": 41400.66, "TOP 25": 29.0, "TOP 26": 7.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "GO", "cidade": "GOIÂNIA", "status": "Novo", "PED25": 0, "PED26": 3, "CLI25": 0, "CLI26": 1, "var_rs": 41400.66, "var_pct": 0.0}, {"REPRE": "ARAUJO", "grp": "PROFARM COMERCIO DE MEDICAMENTOS E MATERIAL HOSPITALAR LTDA", "f25": 0.0, "f26": 34765.95, "var_pct_orig": 1.0, "var_rs_orig": 34765.95, "TOP 25": 30.0, "TOP 26": 8.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "TO", "cidade": "PALMAS", "status": "Novo", "PED25": 0, "PED26": 2, "CLI25": 0, "CLI26": 1, "var_rs": 34765.95, "var_pct": 0.0}, {"REPRE": "ARAUJO", "grp": "G H DE BRITO ROCHA EIRELI", "f25": 0.0, "f26": 33669.670000000006, "var_pct_orig": 1.0, "var_rs_orig": 33669.670000000006, "TOP 25": 31.0, "TOP 26": 9.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "GO", "cidade": "GOIÂNIA", "status": "Novo", "PED25": 0, "PED26": 8, "CLI25": 0, "CLI26": 1, "var_rs": 33669.670000000006, "var_pct": 0.0}, {"REPRE": "ARAUJO", "grp": "SUPERMEDICA DISTRIBUIDORA HOSPITALARLTDASUPERMEDICA HOSPITALAR", "f25": 0.0, "f26": 21373.0, "var_pct_orig": 1.0, "var_rs_orig": 21373.0, "TOP 25": 32.0, "TOP 26": 16.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "GO", "cidade": "GOIÂNIA", "status": "Novo", "PED25": 0, "PED26": 1, "CLI25": 0, "CLI26": 1, "var_rs": 21373.0, "var_pct": 0.0}, {"REPRE": "ARAUJO", "grp": "C.A. HOSPITALAR LTDAC.A. HOSPITALAR", "f25": 0.0, "f26": 10369.880000000001, "var_pct_orig": 1.0, "var_rs_orig": 10369.880000000001, "TOP 25": 33.0, "TOP 26": 21.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "GO", "cidade": "APARECIDA DE GOIÂNIA", "status": "Novo", "PED25": 0, "PED26": 2, "CLI25": 0, "CLI26": 1, "var_rs": 10369.880000000001, "var_pct": 0.0}, {"REPRE": "ARAUJO", "grp": "SUPER DA SAUDE ARTIGOS HOSPITALARESLTDA", "f25": 0.0, "f26": 9287.119999999999, "var_pct_orig": 1.0, "var_rs_orig": 9287.119999999999, "TOP 25": 34.0, "TOP 26": 23.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "DF", "cidade": "BRASÍLIA", "status": "Novo", "PED25": 0, "PED26": 4, "CLI25": 0, "CLI26": 1, "var_rs": 9287.119999999999, "var_pct": 0.0}, {"REPRE": "ARAUJO", "grp": "ORTOMED COMERCIO DE PRODUTOS HOSPITALARES, MEDICOS,ODONTOLOGICOS E PRO", "f25": 0.0, "f26": 7242.66, "var_pct_orig": 1.0, "var_rs_orig": 7242.66, "TOP 25": 35.0, "TOP 26": 25.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "DF", "cidade": "BRASÍLIA", "status": "Novo", "PED25": 0, "PED26": 2, "CLI25": 0, "CLI26": 1, "var_rs": 7242.66, "var_pct": 0.0}, {"REPRE": "ARAUJO", "grp": "DISTRIBUIDORA OMEGA LTDA", "f25": 0.0, "f26": 5866.0, "var_pct_orig": 1.0, "var_rs_orig": 5866.0, "TOP 25": 36.0, "TOP 26": 27.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "TO", "cidade": "AUGUSTINÓPOLIS", "status": "Novo", "PED25": 0, "PED26": 1, "CLI25": 0, "CLI26": 1, "var_rs": 5866.0, "var_pct": 0.0}, {"REPRE": "ARAUJO", "grp": "CALDAS CIRURGICA E ORTOPEDICA LTDA", "f25": 0.0, "f26": 4999.1, "var_pct_orig": 1.0, "var_rs_orig": 4999.1, "TOP 25": 37.0, "TOP 26": 29.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "GO", "cidade": "CALDAS NOVAS", "status": "Novo", "PED25": 0, "PED26": 1, "CLI25": 0, "CLI26": 1, "var_rs": 4999.1, "var_pct": 0.0}, {"REPRE": "ARAUJO", "grp": "FARMACIA PRIMAVERA LIMITADA", "f25": 0.0, "f26": 4386.879999999999, "var_pct_orig": 1.0, "var_rs_orig": 4386.879999999999, "TOP 25": 38.0, "TOP 26": 30.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "TO", "cidade": "NATIVIDADE", "status": "Novo", "PED25": 0, "PED26": 2, "CLI25": 0, "CLI26": 1, "var_rs": 4386.879999999999, "var_pct": 0.0}, {"REPRE": "ARAUJO", "grp": "ORTHOCOM COMERCIO DE PRODUTOS PARAA SAUDE LTDADROGARIA ORTHOCOM", "f25": 0.0, "f26": 3819.7699999999995, "var_pct_orig": 1.0, "var_rs_orig": 3819.7699999999995, "TOP 25": 39.0, "TOP 26": 33.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "DF", "cidade": "BRASÍLIA", "status": "Novo", "PED25": 0, "PED26": 1, "CLI25": 0, "CLI26": 1, "var_rs": 3819.7699999999995, "var_pct": 0.0}, {"REPRE": "ARAUJO", "grp": "ALFA HOSPITALAR LTDA", "f25": 0.0, "f26": 3030.09, "var_pct_orig": 1.0, "var_rs_orig": 3030.09, "TOP 25": 40.0, "TOP 26": 36.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "GO", "cidade": "APARECIDA DE GOIÂNIA", "status": "Novo", "PED25": 0, "PED26": 1, "CLI25": 0, "CLI26": 1, "var_rs": 3030.09, "var_pct": 0.0}, {"REPRE": "ARAUJO", "grp": "DROGARIA E FARMACIA BOA VISTA LTDA", "f25": 0.0, "f26": 1589.3400000000001, "var_pct_orig": 1.0, "var_rs_orig": 1589.3400000000001, "TOP 25": 41.0, "TOP 26": 40.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "GO", "cidade": "IPAMERI", "status": "Novo", "PED25": 0, "PED26": 1, "CLI25": 0, "CLI26": 1, "var_rs": 1589.3400000000001, "var_pct": 0.0}, {"REPRE": "ARAUJO", "grp": "DOCTORMED EQUIPAMENTOS E PRODUTOS HOSPITALARES LTDA", "f25": 0.0, "f26": 966.66, "var_pct_orig": 1.0, "var_rs_orig": 966.66, "TOP 25": 42.0, "TOP 26": 41.0, "Legenda": "Potencial", "rep": "ARAUJO", "uf": "GO", "cidade": "VALPARAÍSO DE GOIÁS", "status": "Novo", "PED25": 0, "PED26": 1, "CLI25": 0, "CLI26": 1, "var_rs": 966.66, "var_pct": 0.0}, {"REPRE": "ARAUJO", "grp": "GRUPO  ORTOMEDIKA", "f25": 116965.51000000001, "f26": 96269.81999999999, "var_pct_orig": -0.17693839833639857, "var_rs_orig": -20695.690000000017, "TOP 25": 2.0, "TOP 26": 2.0, "Legenda": "Deficitário", "rep": "ARAUJO", "uf": "TO", "cidade": "PALMAS", "status": "Queda", "PED25": 6, "PED26": 8, "CLI25": 1, "CLI26": 1, "var_rs": -20695.690000000017, "var_pct": -0.1769383983363986}, {"REPRE": "ARAUJO", "grp": "GRUPO MEDLIN", "f25": 21438.49, "f26": 3613.98, "var_pct_orig": -0.8314256274579039, "var_rs_orig": -17824.510000000002, "TOP 25": 12.0, "TOP 26": 34.0, "Legenda": "Deficitário", "rep": "ARAUJO", "uf": "GO", "cidade": "GOIÂNIA", "status": "Queda", "PED25": 4, "PED26": 1, "CLI25": 1, "CLI26": 1, "var_rs": -17824.510000000002, "var_pct": -0.831425627457904}, {"REPRE": "ARAUJO", "grp": "CK COMÉRCIO DE PRODUTOS E MEDICAMENTOSCK HOSPITALAR", "f25": 14985.15, "f26": 2897.0200000000004, "var_pct_orig": -0.8066739405344624, "var_rs_orig": -12088.13, "TOP 25": 15.0, "TOP 26": 38.0, "Legenda": "Deficitário", "rep": "ARAUJO", "uf": "TO", "cidade": "PALMAS", "status": "Queda", "PED25": 1, "PED26": 1, "CLI25": 1, "CLI26": 1, "var_rs": -12088.13, "var_pct": -0.8066739405344624}, {"REPRE": "ARAUJO", "grp": "FISIO SAUDE PROD ORTOP E HOSP LTDA", "f25": 13036.430000000004, "f26": 4310.48, "var_pct_orig": -0.6693511950741117, "var_rs_orig": -8725.950000000004, "TOP 25": 18.0, "TOP 26": 31.0, "Legenda": "Deficitário", "rep": "ARAUJO", "uf": "GO", "cidade": "GOIATUBA", "status": "Queda", "PED25": 4, "PED26": 1, "CLI25": 1, "CLI26": 1, "var_rs": -8725.950000000004, "var_pct": -0.6693511950741117}, {"REPRE": "ARAUJO", "grp": "GRUPO MAICO ROMI THOMAS", "f25": 54100.36999999999, "f26": 47602.73, "var_pct_orig": -0.12010342997654144, "var_rs_orig": -6497.639999999985, "TOP 25": 7.0, "TOP 26": 4.0, "Legenda": "Deficitário", "rep": "ARAUJO", "uf": "GO", "cidade": "RIO VERDE", "status": "Queda", "PED25": 7, "PED26": 8, "CLI25": 3, "CLI26": 4, "var_rs": -6497.639999999985, "var_pct": -0.1201034299765415}, {"REPRE": "ARAUJO", "grp": "GRUPO PREVENT", "f25": 28665.369999999995, "f26": 22809.170000000006, "var_pct_orig": -0.2042952873100885, "var_rs_orig": -5856.19999999999, "TOP 25": 11.0, "TOP 26": 15.0, "Legenda": "Deficitário", "rep": "ARAUJO", "uf": "GO", "cidade": "CERES", "status": "Queda", "PED25": 4, "PED26": 4, "CLI25": 1, "CLI26": 1, "var_rs": -5856.19999999999, "var_pct": -0.20429528731008847}, {"REPRE": "ARAUJO", "grp": "GRUPO TOK MED", "f25": 34372.13000000001, "f26": 28713.719999999994, "var_pct_orig": -0.16462203535247932, "var_rs_orig": -5658.410000000018, "TOP 25": 9.0, "TOP 26": 12.0, "Legenda": "Deficitário", "rep": "ARAUJO", "uf": "GO", "cidade": "GOIÂNIA", "status": "Queda", "PED25": 2, "PED26": 7, "CLI25": 2, "CLI26": 1, "var_rs": -5658.410000000018, "var_pct": -0.16462203535247935}, {"REPRE": "ARAUJO", "grp": "GRUPO APMED", "f25": 5350.089999999999, "f26": 0.0, "var_pct_orig": -1.0, "var_rs_orig": -5350.089999999999, "TOP 25": 21.0, "TOP 26": 42.0, "Legenda": "Deficitário", "rep": "ARAUJO", "uf": "GO", "cidade": "SENADOR CANEDO", "status": "Inativo", "PED25": 1, "PED26": 0, "CLI25": 1, "CLI26": 0, "var_rs": -5350.089999999999, "var_pct": -1.0}, {"REPRE": "ARAUJO", "grp": "CTO - CENTRO DE TECNOLOGIA ORTOPEDICA LTDA", "f25": 18998.25, "f26": 15382.89, "var_pct_orig": -0.19029963286092144, "var_rs_orig": -3615.3600000000006, "TOP 25": 13.0, "TOP 26": 18.0, "Legenda": "Deficitário", "rep": "ARAUJO", "uf": "TO", "cidade": "PALMAS", "status": "Queda", "PED25": 4, "PED26": 3, "CLI25": 1, "CLI26": 1, "var_rs": -3615.3600000000006, "var_pct": -0.19029963286092144}, {"REPRE": "ARAUJO", "grp": "UNIAO HOSPITALAR PRODUTOS PARA SAUDE LTDA", "f25": 31414.42, "f26": 29451.75, "var_pct_orig": -0.06247672247330993, "var_rs_orig": -1962.6699999999983, "TOP 25": 10.0, "TOP 26": 11.0, "Legenda": "Deficitário", "rep": "ARAUJO", "uf": "DF", "cidade": "BRASÍLIA", "status": "Queda", "PED25": 6, "PED26": 6, "CLI25": 1, "CLI26": 1, "var_rs": -1962.6699999999983, "var_pct": -0.06247672247330997}, {"REPRE": "ARAUJO", "grp": "36.110.270 SUZANA SOARES DA SILVASS ORTOPEDIA", "f25": 3468.99, "f26": 1995.8000000000002, "var_pct_orig": -0.42467404057088654, "var_rs_orig": -1473.1899999999996, "TOP 25": 24.0, "TOP 26": 39.0, "Legenda": "Deficitário", "rep": "ARAUJO", "uf": "GO", "cidade": "GOIÂNIA", "status": "Queda", "PED25": 2, "PED26": 1, "CLI25": 1, "CLI26": 1, "var_rs": -1473.1899999999996, "var_pct": -0.42467404057088654}, {"REPRE": "ARAUJO", "grp": "CM CARDOSO DISTRIBUIDORA LTDACEMED", "f25": 3952.7, "f26": 2972.1, "var_pct_orig": -0.24808358843322287, "var_rs_orig": -980.5999999999999, "TOP 25": 23.0, "TOP 26": 37.0, "Legenda": "Deficitário", "rep": "ARAUJO", "uf": "TO", "cidade": "PORTO NACIONAL", "status": "Queda", "PED25": 2, "PED26": 1, "CLI25": 1, "CLI26": 1, "var_rs": -980.5999999999999, "var_pct": -0.24808358843322284}, {"REPRE": "ARAUJO", "grp": "MEDINITA CIAL DE MEDICAMENTOS LTDADROGANITA 704 SUL", "f25": 6034.89, "f26": 5119.33, "var_pct_orig": -0.15171113309438955, "var_rs_orig": -915.5600000000004, "TOP 25": 20.0, "TOP 26": 28.0, "Legenda": "Deficitário", "rep": "ARAUJO", "uf": "TO", "cidade": "PALMAS", "status": "Queda", "PED25": 1, "PED26": 2, "CLI25": 1, "CLI26": 1, "var_rs": -915.5600000000004, "var_pct": -0.15171113309438952}, {"REPRE": "ARAUJO", "grp": "THABATTA ALANA SEMENZIM NORONHA", "f25": 4206.32, "f26": 3600.76, "var_pct_orig": -0.14396432035603557, "var_rs_orig": -605.5599999999995, "TOP 25": 22.0, "TOP 26": 35.0, "Legenda": "Deficitário", "rep": "ARAUJO", "uf": "SP", "cidade": "FERNANDÓPOLIS", "status": "Queda", "PED25": 1, "PED26": 1, "CLI25": 1, "CLI26": 1, "var_rs": -605.5599999999995, "var_pct": -0.14396432035603557}, {"REPRE": "ARAUJO", "grp": "DIAS GOMES EQUIPAMENTOS MEDICO HOSPITALARES EIRELI", "f25": 14589.2, "f26": 14527.489999999998, "var_pct_orig": -0.0042298412524335305, "var_rs_orig": -61.710000000002765, "TOP 25": 17.0, "TOP 26": 19.0, "Legenda": "Deficitário", "rep": "ARAUJO", "uf": "GO", "cidade": "TRINDADE", "status": "Queda", "PED25": 3, "PED26": 3, "CLI25": 1, "CLI26": 1, "var_rs": -61.710000000002765, "var_pct": -0.004229841252433496}], "reps": ["ARAUJO"], "ufs": ["DF", "GO", "SP", "TO"], "linhas": ["BEAUTY", "HEALTH", "HOME", "ORTHO", "PEÇA", "SEM LINHA"], "sgs": ["ALMOFADA AIR BASIC", "ANDADOR D10", "ANDADOR D10 POP", "ANDADOR D11", "ANDADOR D12", "ANDADOR D14", "ANDADOR D15", "ASPIRAMED", "BALANÇA DE BIOIMPEDANCIA", "BALANÇA DIGITAL", "BANQUETA D1", "BANQUETA D2", "BANQUETA D3", "BENGALA 4 PONTAS D9", "BENGALA TIPO T D8", "BOLSA DE GELO", "BOLSA TERMICA GEL", "BOLSA ÁGUA QUENTE", "BOMBA TIRA LEITE ELETRICA", "BOMBA TIRA LEITE MANUAL", "BOTA CURTA SUPORTE ALUMINIO", "BOTA LONGA SUPORTE ALUMINIO", "BOTA PNEUMATICA AIR RECOVERY", "CADEIRA DE RODAS D100", "CADEIRA DE RODAS D100 POP", "CADEIRA DE RODAS D1000", "CADEIRA DE RODAS D400", "CADEIRA DE RODAS D500", "CADEIRA DE RODAS D600", "CADEIRA DE RODAS D600 POP T44", "CADEIRA DE RODAS D700", "CADEIRA DE RODAS D800", "CADEIRA DE RODAS D900", "CADEIRA DE RODAS MONOBLOCO", "CADEIRA DE RODAS TILT OPTIMUSMED", "CADEIRA DE TRANSFERENCIA D80", "CADEIRA DE TRANSPORTE D90", "CADEIRA HIG CONCHA INFANTIL", "CADEIRA HIG D30", "CADEIRA HIG D40", "CADEIRA HIG D45", "CADEIRA HIG D50", "CADEIRA HIG D55", "CADEIRA HIG D60", "CADEIRA HIG D65", "CADEIRA HIG D70", "CADEIRA MOTORIZADA D3000 SUPER LIGHT", "CADEIRA MOTORIZADA EM AÇO D750", "CAMA 2 MOVIMENTOS DX", "CAMA 2 MOVIMENTOS DX2", "CAMA 3 MOVIMENTOS DX3", "CINTA LOMBAR COM HASTES FLEXIVEIS DELLAM", "COLAR CERVICAL", "COLCHAO AIR PLUS", "COLCHAO AIR PLUS AVULSO", "COLCHAO AIR TUBE", "COLETE MAX PUTTI CINZA ESCURO ALTO DELLA", "COLETE MAX PUTTI CINZA ESCURO BAIXO DELL", "COLETE PUTTI COR NORMAL ALTO DELLAMED", "COLETE PUTTI COR NORMAL BAIXO DELLAMED", "CORRETOR POSTURAL DELLAMED", "CORRETOR POSTURAL ERGONÔMICO DELLAMED", "COTOVELEIRA ELÁSTICA", "ESPAÇADOR DELLAMED", "ESTETOSCOPIO DUPLO", "ESTETOSCOPIO RAPPAPORT", "ESTETOSCOPIO SIMPLES", "FAIXA 3 PAINÉIS", "FAIXA 4 PAINÉIS", "FAIXA 5 PAINÉIS", "FITA KO", "GUINCHO D5000", "IMOBILIZADOR", "JOELHEIRA AJUSTAVEL COM ORIFICIO E REFOR", "JOELHEIRA AJUSTAVEL COM ORIFICIO, REFORÇ", "JOELHEIRA AJUSTÁVEL C/ REFORÇO PATELAR", "JOELHEIRA ARTICULADA AJUSTÁVEL", "JOELHEIRA ARTICULADA COM CINTAS CRUZADAS", "JOELHEIRA ELASTICA DELLAMED - PAR", "JOELHEIRA KNIT UNITÁRIA", "MACA MALETA", "MASSAGEADOR ALMOFADA", "MASSAGEADOR ESTEIRA", "MASSAGEADOR HAMMER", "MASSAGEADOR HUGMED", "MASSAGEADOR ORBITAL", "MASSAGEADOR PISTOLA", "MASSAGEADOR SHIATSU PÉS", "MONITOR DE BRAÇO COM VOZ", "MONITOR DE PULSO", "MULETA AXILAR D7", "MULETA CANADENSE D6", "MUNHEQUEIRA AJUSTAVEL", "NEBULIZADOR COMPRESSOR", "NEBULIZADOR MESH", "OXIMETRO COM ALARME", "OXIMETRO PEDIÁTRICO", "OXIMETRO SEM ALARME", "POLTRONA DO VOVO ELEVAMED", "PROTETOR DE PUNHO", "SCOOTER LB", "SEM SUBFAMILIA", "SEM SUBGRUPO", "SPACEMED", "TALA LONGA BILATERAL DE PUNHO", "TERMOMETRO CLINICO", "TERMOMETRO INFRAVERMELHO", "TIPÓIA SIMPLES DELLAMED", "TIPÓIA VELPEAU", "TORNOZELEIRA AJUSTAVEL NEOPRENE", "TORNOZELEIRA CURTA NEOPRENE", "TORNOZELEIRA ELASTICA", "TORNOZELEIRA LONGA NEOPRENE", "UMIDIFICADOR POP", "UMIDIFICADOR STAR", "UMIDIFICADOR ULTRA", "UMIDIFICADOR UMI LIGHT"]};
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+const fM=v=>{const a=Math.abs(v);if(a>=1e6)return(v<0?"−":"")+"R$ "+(a/1e6).toFixed(1)+"M";if(a>=1e3)return(v<0?"−":"")+"R$ "+(a/1e3).toFixed(0)+"K";return(v<0?"−":"")+"R$ "+a.toFixed(0);};
+const fP=v=>(v>=0?"+":"")+Number(v*100).toFixed(1)+"%";
+const fN=v=>Number(v).toLocaleString("pt-BR",{maximumFractionDigits:0});
+const G="rgba(255,255,255,.05)",TK="#8b949e";
+const BL="#58a6ff",GR="#3fb950",RD="#f85149",AM="#d29922",PU="#bc8cff",CY="#39d0d8";
+let CH={};
+const dc=id=>{if(CH[id]){CH[id].destroy();delete CH[id];}};
+const bO={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+  scales:{x:{grid:{color:G},ticks:{color:TK,font:{size:10}}},y:{grid:{color:G},ticks:{color:TK,font:{size:10}}}}};
+
+// ── FILTER STATE ──────────────────────────────────────────────────────────────
+// Filters are APPLIED to the in-memory D.cli_rows, D.sg_rank, etc.
+// IMPORTANT: all aggregations recompute from cli_rows when filters change
+let F={rep:"",st:"",uf:"",lin:"",sg:"",leg:""};
+
+// ── FILTERED DATA ACCESSORS ───────────────────────────────────────────────────
+function fRows(){
+  let r=D.cli_rows;
+  if(F.rep) r=r.filter(x=>x.rep===F.rep);
+  if(F.st)  r=r.filter(x=>x.status===F.st);
+  if(F.uf)  r=r.filter(x=>x.uf===F.uf);
+  if(F.leg) r=r.filter(x=>x.Legenda===F.leg);
+  return r;
+}
+function fSG(){
+  let r=D.sg_rank;
+  if(F.lin) r=r.filter(x=>x.lin===F.lin);
+  if(F.sg)  r=r.filter(x=>x.sg===F.sg);
+  return r;
+}
+function fSGC(){
+  let r=D.sg_cresc;
+  if(F.lin) r=r.filter(x=>x.lin===F.lin);
+  if(F.sg)  r=r.filter(x=>x.sg===F.sg);
+  return r;
+}
+function fSGQ(){
+  let r=D.sg_queda;
+  if(F.lin) r=r.filter(x=>x.lin===F.lin);
+  if(F.sg)  r=r.filter(x=>x.sg===F.sg);
+  return r;
+}
+// Totals always from filtered cli_rows
+function totals(){
+  const r=fRows();
+  return{f25:r.reduce((s,x)=>s+x.f25,0),f26:r.reduce((s,x)=>s+x.f26,0)};
+}
+// Fat 2025 ano completo: scale kpi.fat25_total by filtered share of fat25_janmai
+function fat25Total(){
+  const {f25}=totals();
+  const base=D.kpi.fat25_janmai;
+  return base>0?D.kpi.fat25_total*(f25/base):0;
+}
+// Monthly: if rep filter matches D.rep_name, use pre-computed; else compute from cli_rows proportionally
+function getMensal(){
+  // Use D.fat_mes_25/26 scaled by filtered total
+  const {f25,f26}=totals();
+  const base25=D.kpi.fat25_janmai, base26=D.kpi.fat26_janmai;
+  const sc25=base25>0?f25/base25:0, sc26=base26>0?f26/base26:0;
+  const m25={},m26={};
+  Object.entries(D.fat_mes_25).forEach(([k,v])=>m25[k]=v*sc25);
+  Object.entries(D.fat_mes_26).forEach(([k,v])=>m26[k]=v*sc26);
+  return{m25,m26};
+}
+// Linhas: always from D.fat_lin_25/26 scaled by filter
+function getLinhas(){
+  const {f25,f26}=totals();
+  const base25=D.kpi.fat25_janmai, base26=D.kpi.fat26_janmai;
+  const sc25=base25>0?f25/base25:0, sc26=base26>0?f26/base26:0;
+  return{
+    l25:Object.fromEntries(Object.entries(D.fat_lin_25).map(([k,v])=>[k,v*sc25])),
+    l26:Object.fromEntries(Object.entries(D.fat_lin_26).map(([k,v])=>[k,v*sc26]))
+  };
+}
+// UF: from D.uf_sum scaled
+function getUF(){
+  const {f25,f26}=totals();
+  const base25=D.kpi.fat25_janmai, base26=D.kpi.fat26_janmai;
+  const sc25=base25>0?f25/base25:0, sc26=base26>0?f26/base26:0;
+  return D.uf_sum.filter(r=>r.UF!=="N/D").map(r=>({UF:r.UF,f25:(r.f25||0)*sc25,f26:(r.f26||0)*sc26}));
+}
+// Rep: from cli_rows
+function getRepFat(){
+  const r=fRows(),r25={},r26={};
+  r.forEach(x=>{r25[x.rep]=(r25[x.rep]||0)+x.f25;r26[x.rep]=(r26[x.rep]||0)+x.f26;});
+  return Object.keys({...r25,...r26}).map(k=>({rep:k,f25:r25[k]||0,f26:r26[k]||0})).sort((a,b)=>b.f26-a.f26);
+}
+// Mix: scale D.mix_evol by filtered share
+function getMix(){
+  const {f25,f26}=totals();
+  const base25=D.kpi.fat25_janmai, base26=D.kpi.fat26_janmai;
+  // mix is client-based, not fat-based; return as-is (no clean way to filter by uf/status without raw data)
+  return D.mix_evol;
+}
+function getMix25(){const{f25}=totals();return D.kpi.fat25_janmai>0?D.kpi.mix25:0;}
+function getMix26(){const{f26}=totals();return D.kpi.fat26_janmai>0?D.kpi.mix26:0;}
+
+// ── POPULATE FILTERS ──────────────────────────────────────────────────────────
+function populateF(){
+  const add=(id,arr)=>{const el=document.getElementById(id);arr.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;el.appendChild(o);});};
+  add("fRep",D.reps);add("fUF",D.ufs);add("fLin",D.linhas);add("fSG",D.sgs.slice(0,150));
+}
+function applyF(){
+  F.rep=document.getElementById("fRep").value;F.st=document.getElementById("fSt").value;
+  F.uf=document.getElementById("fUF").value;F.lin=document.getElementById("fLin").value;
+  F.sg=document.getElementById("fSG").value;F.leg=document.getElementById("fLeg").value;
+  const acts=Object.values(F).filter(Boolean);
+  document.getElementById("sb-foot").textContent=(acts.length?acts.length+" filtro(s) ativo(s)":"Sem filtros ativos")+"\n\nExcluído: Grupo Medical (ON)";
+  const meta=[F.rep||"Todos os reps",F.uf?"UF:"+F.uf:"",F.st||""].filter(Boolean).join(" · ");
+  document.getElementById("tb-meta").textContent="Jan–Mai 2025 vs 2026 · "+meta;
+  renderAll();
+}
+function resetF(){
+  ["fRep","fSt","fUF","fLin","fSG","fLeg"].forEach(id=>document.getElementById(id).value="");
+  F={rep:"",st:"",uf:"",lin:"",sg:"",leg:""};
+  document.getElementById("sb-foot").textContent="Sem filtros ativos\n\nExcluído: Grupo Medical (ON)";
+  document.getElementById("tb-meta").textContent="Jan–Mai 2025 vs 2026 · Base completa";
+  renderAll();
+}
+
+// ── RANK LIST ─────────────────────────────────────────────────────────────────
+function rl(items,mx,up){
+  if(!items.length)return"<div style='padding:20px;text-align:center;color:var(--t3);font-size:11px'>Nenhum resultado</div>";
+  return items.map((it,i)=>`<div class="ri"><span class="ri-n">${i+1}</span><div class="ri-body"><div class="ri-name">${it.name}</div><div class="ri-sub">${it.sub||""}</div></div><div class="ri-bar"><div class="ri-fill" style="width:${Math.min(100,Math.abs(it.val/(mx||1))*100).toFixed(0)}%;background:${up?GR:RD}"></div></div><span class="ri-val ${up?"up":"dn"}">${fM(it.val)}</span></div>`).join("");
+}
+
+// ── KPIs (100% from filtered cli_rows) ───────────────────────────────────────
+function renderKPI(){
+  const {f25,f26}=totals(),r=fRows();
+  const vr=f26-f25,vp=f25>0?(f26/f25-1):0;
+  const fat25t=fat25Total();
+  const nv=r.filter(x=>x.status==="Novo").length,lost=r.filter(x=>x.status==="Inativo").length;
+  const kpis=[
+    {l:"Fat 2025 — Ano Completo",v:fM(fat25t),s:"Estimativa proporcional Jan–Dez 2025",b:null,c:"bl"},
+    {l:"Fat Jan–Mai 2025",v:fM(f25),s:"Base de comparação (real)",b:null,c:"bl"},
+    {l:"Fat Jan–Mai 2026",v:fM(f26),s:"Período atual (real)",b:{t:fP(vp),c:vp>=0?"up":"dn"},c:vp>=0?"gr":"rd"},
+    {l:"Variação R$",v:fM(vr),s:"Δ Jan–Mai 2025 → 2026",b:{t:vr>=0?"crescimento":"retração",c:vr>=0?"up":"dn"},c:vr>=0?"gr":"rd"},
+    {l:"Grupos ativos 2026",v:fN(r.filter(x=>x.f26>0).length),s:"vs "+fN(r.filter(x=>x.f25>0).length)+" ativos em 2025",b:null,c:"cy"},
+    {l:"Grupos novos",v:fN(nv),s:"Sem histórico Jan–Mai 2025",b:{t:"+novos 2026",c:"up"},c:"gr"},
+    {l:"Grupos inativos",v:fN(lost),s:"Compravam em 2025, não em 2026",b:{t:"atenção",c:"dn"},c:"rd"},
+    {l:"Mix médio 2026",v:getMix26().toFixed(1),s:"Subgrupos/cliente · 2025: "+getMix25().toFixed(1),b:{t:(((getMix26()-getMix25())/getMix25())*100).toFixed(1)+"%",c:"up"},c:"pu"},
+  ];
+  document.getElementById("kgrid").innerHTML=kpis.map(k=>`<div class="kc ${k.c}"><div class="kc-l">${k.l}</div><div class="kc-v">${k.v}</div>${k.b?`<div class="pill ${k.b.c}">${k.b.t}</div>`:""}<div class="kc-s">${k.s}</div></div>`).join("");
+}
+
+// ── MENSAL (scaled by filter) ─────────────────────────────────────────────────
+function renderMensal(){
+  const {m25,m26}=getMensal();
+  const MN={1:"Jan",2:"Fev",3:"Mar",4:"Abr",5:"Mai",6:"Jun",7:"Jul",8:"Ago",9:"Set",10:"Out",11:"Nov",12:"Dez"};
+  const k25=Object.keys(m25).filter(k=>m25[k]>0).map(Number).sort((a,b)=>a-b);
+  const k26=Object.keys(m26).filter(k=>m26[k]>0).map(Number).sort((a,b)=>a-b);
+  const all=[...new Set([...k25,...k26])].sort((a,b)=>a-b);
+  const isJM=all.every(k=>k<=5);
+  document.getElementById("pt-tag").textContent=isJM?"Jan–Mai":"Jan–Dez 2025 + Jan–Mai 2026";
+  dc("cMensal");
+  CH.cMensal=new Chart(document.getElementById("cMensal"),{type:"bar",data:{labels:all.map(k=>MN[k]),datasets:[
+    {label:"2025",data:all.map(k=>m25[k]||0),backgroundColor:"rgba(88,166,255,.4)",borderColor:BL,borderWidth:1.5,borderRadius:3},
+    {label:"2026",data:all.map(k=>m26[k]||0),backgroundColor:"rgba(63,185,80,.4)",borderColor:GR,borderWidth:1.5,borderRadius:3}
+  ]},options:{...bO,plugins:{...bO.plugins,legend:{display:true,labels:{color:TK,font:{size:10},boxWidth:9}},tooltip:{callbacks:{label:c=>" "+fM(c.parsed.y)}}},
+    scales:{x:{...bO.scales.x},y:{...bO.scales.y,ticks:{...bO.scales.y.ticks,callback:v=>fM(v)}}}}});
+}
+
+// ── DONUT (from filtered rows) ─────────────────────────────────────────────────
+function renderDonut(){
+  const r=fRows(),SC={Crescimento:0,Queda:0,Novo:0,Inativo:0,"Estável":0};
+  r.forEach(x=>{SC[x.status]=(SC[x.status]||0)+1;});
+  const cols={Crescimento:GR,Queda:RD,Novo:BL,Inativo:"#484f58","Estável":AM};
+  const labs=Object.keys(SC),vals=Object.values(SC),tot=vals.reduce((a,b)=>a+b,0);
+  dc("cDonut");
+  CH.cDonut=new Chart(document.getElementById("cDonut"),{type:"doughnut",data:{labels:labs,datasets:[{data:vals,backgroundColor:labs.map(l=>cols[l]),borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:"68%",plugins:{legend:{display:false}}}});
+  document.getElementById("dl").innerHTML=labs.map((l,i)=>`<div class="dlr"><div class="dld" style="background:${cols[l]}"></div><span class="dln">${l}</span><span class="dlv">${vals[i]}<span class="dlp">${tot>0?(vals[i]/tot*100).toFixed(0):0}%</span></span></div>`).join("");
+}
+
+// ── REP CHART (always from filtered cli_rows) ──────────────────────────────────
+function renderRep(){
+  const rd=getRepFat().filter(r=>r.f25>0||r.f26>0);
+  dc("cRep");
+  CH.cRep=new Chart(document.getElementById("cRep"),{type:"bar",data:{labels:rd.map(r=>r.rep),datasets:[
+    {label:"2025",data:rd.map(r=>r.f25),backgroundColor:"rgba(88,166,255,.4)",borderColor:BL,borderWidth:1.5,borderRadius:3},
+    {label:"2026",data:rd.map(r=>r.f26),backgroundColor:"rgba(63,185,80,.4)",borderColor:GR,borderWidth:1.5,borderRadius:3}
+  ]},options:{...bO,plugins:{...bO.plugins,legend:{display:true,labels:{color:TK,font:{size:10},boxWidth:9}},tooltip:{callbacks:{label:c=>" "+fM(c.parsed.y)}}},
+    scales:{x:{...bO.scales.x},y:{...bO.scales.y,ticks:{...bO.scales.y.ticks,callback:v=>fM(v)}}}}});
+}
+
+// ── LINHA CHART (scaled by filter, from per-rep pre-computed data) ─────────────
+function renderLinha(){
+  const {l25,l26}=getLinhas();
+  const lins=Object.keys({...l25,...l26}).sort();
+  dc("cLinha");
+  CH.cLinha=new Chart(document.getElementById("cLinha"),{type:"bar",data:{labels:lins,datasets:[
+    {label:"2025",data:lins.map(l=>l25[l]||0),backgroundColor:"rgba(88,166,255,.4)",borderColor:BL,borderWidth:1.5,borderRadius:3},
+    {label:"2026",data:lins.map(l=>l26[l]||0),backgroundColor:"rgba(63,185,80,.4)",borderColor:GR,borderWidth:1.5,borderRadius:3}
+  ]},options:{...bO,plugins:{...bO.plugins,legend:{display:true,labels:{color:TK,font:{size:10},boxWidth:9}},tooltip:{callbacks:{label:c=>" "+fM(c.parsed.y)}}},
+    scales:{x:{...bO.scales.x},y:{...bO.scales.y,ticks:{...bO.scales.y.ticks,callback:v=>fM(v)}}}}});
+}
+
+// ── CLIENT RANKINGS (from filtered rows) ──────────────────────────────────────
+function renderCliRanks(){
+  const r=fRows();
+  const cr=r.filter(x=>x.f25>3000&&x.var_rs>0).sort((a,b)=>b.var_rs-a.var_rs).slice(0,20);
+  const qu=r.filter(x=>x.f25>3000&&x.var_rs<0).sort((a,b)=>a.var_rs-b.var_rs).slice(0,20);
+  const mC=cr[0]?.var_rs||1,mQ=Math.abs(qu[0]?.var_rs||1);
+  document.getElementById("rl-cc").innerHTML=rl(cr.map(x=>({name:x.grp.slice(0,50),sub:x.rep+" · "+x.uf+" | 2025: "+fM(x.f25),val:x.var_rs})),mC,true);
+  document.getElementById("rl-cq").innerHTML=rl(qu.map(x=>({name:x.grp.slice(0,50),sub:x.rep+" · "+x.uf+" | 2025: "+fM(x.f25),val:x.var_rs})),mQ,false);
+}
+
+// ── PARETO (from filtered rows) ───────────────────────────────────────────────
+function renderPareto(){
+  const r=fRows().filter(x=>x.f26>0).sort((a,b)=>b.f26-a.f26);
+  const tot=r.reduce((s,x)=>s+x.f26,0);let cum=0;const cumP=[],vals=[];
+  r.forEach(x=>{cum+=x.f26;cumP.push(cum/tot*100);vals.push(x.f26);});
+  const n80=cumP.findIndex(v=>v>=80)+1||r.length;
+  document.getElementById("pk-row").innerHTML=`<div class="pk"><div class="pk-val">${n80}</div><div class="pk-lbl">grupos = 80% fat</div></div><div class="pk"><div class="pk-val">${r.length>0?(n80/r.length*100).toFixed(0):0}%</div><div class="pk-lbl">da carteira ativa</div></div><div class="pk"><div class="pk-val">${fM(tot)}</div><div class="pk-lbl">fat total 2026</div></div>`;
+  const N=Math.min(100,r.length);dc("cPareto");
+  CH.cPareto=new Chart(document.getElementById("cPareto"),{type:"bar",data:{labels:r.slice(0,N).map((_,i)=>i+1),datasets:[
+    {type:"bar",label:"Fat",data:vals.slice(0,N),backgroundColor:"rgba(88,166,255,.5)",yAxisID:"y"},
+    {type:"line",label:"Acumulado %",data:cumP.slice(0,N),borderColor:AM,borderWidth:2,pointRadius:0,yAxisID:"y2",tension:.3}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,labels:{color:TK,font:{size:10},boxWidth:9}},tooltip:{callbacks:{label:c=>c.datasetIndex===0?" "+fM(c.parsed.y):" "+c.parsed.y.toFixed(1)+"%"}}},
+    scales:{x:{grid:{color:G},ticks:{color:TK,font:{size:9},maxTicksLimit:10}},y:{grid:{color:G},ticks:{color:TK,font:{size:10},callback:v=>fM(v)},position:"left"},y2:{grid:{display:false},ticks:{color:AM,font:{size:10},callback:v=>v+"%"},position:"right",max:100}}}});
+}
+
+// ── CLIENT TABLE ──────────────────────────────────────────────────────────────
+function renderCliTab(){
+  const r=fRows().sort((a,b)=>b.f26-a.f26);
+  document.getElementById("ccnt").textContent=r.length+" grupos";
+  const sc={Crescimento:"cr",Queda:"qu",Novo:"nv",Inativo:"in","Estável":"es"};
+  document.getElementById("ctb").innerHTML=r.map(x=>{const vp=x.f25>0?(x.var_rs/x.f25):0;return`<tr><td style="max-width:220px;overflow:hidden;text-overflow:ellipsis">${x.grp}</td><td>${x.rep}</td><td>${x.uf}</td><td class="nr">${fM(x.f25)}</td><td class="nr">${fM(x.f26)}</td><td class="nr ${x.var_rs>=0?"gn":"rdt"}">${fM(x.var_rs)}</td><td class="nr ${x.var_rs>=0?"gn":"rdt"}">${fP(vp)}</td><td><span class="sp-s ${sc[x.status]||"in"}">${x.status}</span></td><td class="nr">${x.PED25}</td><td class="nr">${x.PED26}</td></tr>`;}).join("");
+}
+function srt(th,col){
+  const tb=document.getElementById("ctb"),rs=[...tb.querySelectorAll("tr")];
+  const dir=th.dataset.dir==="asc"?-1:1;th.dataset.dir=dir===1?"asc":"desc";
+  rs.sort((a,b)=>{const va=a.cells[col].textContent.replace(/[R$\s.MK%+−]/g,"").replace(",",".").trim(),vb=b.cells[col].textContent.replace(/[R$\s.MK%+−]/g,"").replace(",",".").trim();const na=parseFloat(va),nb=parseFloat(vb);return(isNaN(na)||isNaN(nb))?va.localeCompare(vb)*dir:(nb-na)*dir;});
+  rs.forEach(r=>tb.appendChild(r));
+}
+
+// ── SG CHARTS ─────────────────────────────────────────────────────────────────
+function renderSG(){
+  const sg=fSG().slice(0,20),sgC=fSGC().slice(0,20),sgQ=fSGQ().slice(0,20);
+  const mT=sg[0]?.f26||1,mC=sgC[0]?.var_fat||1,mQ=Math.abs(sgQ[0]?.var_fat||1);
+  document.getElementById("rl-sr").innerHTML=rl(sg.map(s=>({name:s.sg,sub:s.lin+" | 2025: "+fM(s.f25)+" | qty 26: "+fN(s.qty26),val:s.f26})),mT,true);
+  document.getElementById("rl-sc").innerHTML=rl(sgC.map(s=>({name:s.sg,sub:s.lin+" | "+fP(s.var_pct/100)+" | qty Δ: "+fN(s.var_qty),val:s.var_fat})),mC,true);
+  document.getElementById("rl-sq").innerHTML=rl(sgQ.map(s=>({name:s.sg,sub:s.lin+" | "+fP(s.var_pct/100)+" | qty Δ: "+fN(s.var_qty),val:s.var_fat})),mQ,false);
+  const mkH=(id,data,col,neg)=>{dc(id);CH[id]=new Chart(document.getElementById(id),{type:"bar",data:{labels:data.map(s=>s.sg),datasets:[{label:"R$",data:data.map(s=>neg?Math.abs(s.var_fat):s.var_fat),backgroundColor:col+"aa",borderColor:col,borderWidth:1,borderRadius:3}]},options:{...bO,indexAxis:"y",plugins:{...bO.plugins,tooltip:{callbacks:{label:c=>(neg?" −":" +")+fM(c.parsed.x)}}},scales:{x:{...bO.scales.x,ticks:{...bO.scales.x.ticks,callback:v=>fM(v)}},y:{...bO.scales.y,ticks:{color:TK,font:{size:9}}}}}});};
+  dc("cSGR");CH.cSGR=new Chart(document.getElementById("cSGR"),{type:"bar",data:{labels:sg.map(s=>s.sg),datasets:[{label:"2025",data:sg.map(s=>s.f25),backgroundColor:"rgba(88,166,255,.4)",borderColor:BL,borderWidth:1,borderRadius:3},{label:"2026",data:sg.map(s=>s.f26),backgroundColor:"rgba(63,185,80,.4)",borderColor:GR,borderWidth:1,borderRadius:3}]},options:{...bO,indexAxis:"y",plugins:{...bO.plugins,legend:{display:true,labels:{color:TK,font:{size:10},boxWidth:9}},tooltip:{callbacks:{label:c=>" "+fM(c.parsed.x)}}},scales:{x:{...bO.scales.x,ticks:{...bO.scales.x.ticks,callback:v=>fM(v)}},y:{...bO.scales.y,ticks:{color:TK,font:{size:9}}}}}});
+  mkH("cSGC",sgC,GR,false);mkH("cSGQ",sgQ,RD,true);
+}
+
+// ── MIX & UF ──────────────────────────────────────────────────────────────────
+function renderMix(){
+  const ev=getMix(),MN={1:"Jan",2:"Fev",3:"Mar",4:"Abr",5:"Mai"};
+  const labs=ev.map(e=>MN[e.mes]+"/"+String(e.ano).slice(2));
+  dc("cMix");CH.cMix=new Chart(document.getElementById("cMix"),{type:"line",data:{labels:labs,datasets:[{label:"Mix médio",data:ev.map(e=>e.avg),borderColor:CY,backgroundColor:"rgba(57,208,216,.08)",borderWidth:2,pointRadius:3,fill:true,tension:.35}]},options:{...bO,plugins:{...bO.plugins,tooltip:{callbacks:{label:c=>" "+c.parsed.y.toFixed(1)+" subgrupos/cliente"}}},scales:{x:{...bO.scales.x},y:{...bO.scales.y,ticks:{...bO.scales.y.ticks,callback:v=>v.toFixed(0)}}}}});
+  const m25=getMix25(),m26=getMix26();
+  document.getElementById("mkpis").innerHTML=`<div class="kc cy" style="flex:1;padding:10px 12px"><div class="kc-l">Mix 2025</div><div class="kc-v" style="font-size:17px">${m25.toFixed(1)}</div><div class="kc-s">subgrupos/cliente</div></div><div class="kc gr" style="flex:1;padding:10px 12px"><div class="kc-l">Mix 2026</div><div class="kc-v" style="font-size:17px">${m26.toFixed(1)}</div><div class="pill up">${m25>0?(((m26-m25)/m25)*100).toFixed(1):0}% vs 2025</div></div>`;
+  const ufD=getUF().slice(0,12);
+  dc("cUF");CH.cUF=new Chart(document.getElementById("cUF"),{type:"bar",data:{labels:ufD.map(r=>r.UF),datasets:[{label:"2025",data:ufD.map(r=>r.f25),backgroundColor:"rgba(88,166,255,.4)",borderColor:BL,borderWidth:1.5,borderRadius:3},{label:"2026",data:ufD.map(r=>r.f26),backgroundColor:"rgba(63,185,80,.4)",borderColor:GR,borderWidth:1.5,borderRadius:3}]},options:{...bO,plugins:{...bO.plugins,legend:{display:true,labels:{color:TK,font:{size:10},boxWidth:9}},tooltip:{callbacks:{label:c=>" "+fM(c.parsed.y)}}},scales:{x:{...bO.scales.x},y:{...bO.scales.y,ticks:{...bO.scales.y.ticks,callback:v=>fM(v)}}}}});
+}
+
+// ── INSIGHTS ──────────────────────────────────────────────────────────────────
+function renderInsights(){
+  const r=fRows(),{f25,f26}=totals();
+  const risco=r.filter(x=>x.f25>30000&&x.f26<x.f25*0.5).sort((a,b)=>a.var_rs-b.var_rs).slice(0,15);
+  const opp=r.filter(x=>x.f25>0&&x.f26>x.f25*1.5).sort((a,b)=>b.var_rs-a.var_rs).slice(0,15);
+  const sg=fSGC().slice(0,3).map(s=>s.sg).join(", ")||"—";
+  const sgQ=fSGQ().slice(0,3).map(s=>s.sg).join(", ")||"—";
+  document.getElementById("igrid").innerHTML=`
+    <div class="ic op"><div class="ic-t">Oportunidade — Crescimento</div><div class="ic-b"><strong>${opp.length} grupos</strong> cresceram &gt;50%. Destaque: <strong>${opp[0]?.grp?.slice(0,30)||"—"}</strong> (+${fM(opp[0]?.var_rs||0)}). Ampliar mix e frequência de visitas.</div></div>
+    <div class="ic ri"><div class="ic-t">Alerta — Risco de Perda</div><div class="ic-b"><strong>${risco.length} grupos</strong> perderam &gt;50% do faturamento. Urgente: <strong>${risco[0]?.grp?.slice(0,28)||"—"}</strong> (${fM(risco[0]?.var_rs||0)}). Ação imediata necessária.</div></div>
+    <div class="ic tr"><div class="ic-t">Categorias em Alta</div><div class="ic-b">Top crescimento: <strong>${sg}</strong>. Modelos POP e motorizados lideram na linha HOME. Priorizar na oferta comercial.</div></div>
+    <div class="ic wa"><div class="ic-t">Categorias em Retração</div><div class="ic-b">Maiores quedas: <strong>${sgQ}</strong>. Verificar descontinuação, pressão competitiva e substituição por novos modelos.</div></div>
+    <div class="ic ${f26>=f25?"op":"ri"}"><div class="ic-t">Resultado Geral</div><div class="ic-b">Faturamento Jan–Mai: <strong>${fM(f25)} → ${fM(f26)}</strong> (${fP(f25>0?(f26/f25-1):0)}). ${f26>=f25?"Crescimento real na base OFF.":"Retração na base OFF — crescimento geral depende do cliente ON (Medical)."}</div></div>
+    <div class="ic tr"><div class="ic-t">Mix de Produtos</div><div class="ic-b">Mix médio subiu de <strong>${getMix25().toFixed(1)}</strong> para <strong>${getMix26().toFixed(1)}</strong> subgrupos/cliente. Clientes em queda compram menos categorias — oportunidade de cross-sell.</div></div>`;
+  document.getElementById("rcnt").textContent=risco.length;document.getElementById("ocnt").textContent=opp.length;
+  const mR=Math.abs(risco[0]?.var_rs||1),mO=opp[0]?.var_rs||1;
+  document.getElementById("rl-ri").innerHTML=rl(risco.map(x=>({name:x.grp.slice(0,46),sub:x.rep+" · "+x.uf+" | 2025: "+fM(x.f25),val:x.var_rs})),mR,false);
+  document.getElementById("rl-op").innerHTML=rl(opp.map(x=>({name:x.grp.slice(0,46),sub:x.rep+" · "+x.uf+" | 2025: "+fM(x.f25),val:x.var_rs})),mO,true);
+}
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────────
+let cur="visao";
+function goP(id,el){document.querySelectorAll(".pg").forEach(p=>p.classList.remove("on"));document.querySelectorAll(".nb").forEach(b=>b.classList.remove("on"));document.getElementById("pg-"+id).classList.add("on");el.classList.add("on");cur=id;renderPage(id);}
+function ss(g,id,el){document.querySelectorAll(".ssec").forEach(s=>{if(s.id.startsWith(g+"-"))s.classList.remove("on");});document.querySelectorAll(".stab").forEach(b=>b.classList.remove("on"));document.getElementById(g+"-"+id).classList.add("on");el.classList.add("on");if(g==="c"&&id==="pareto")setTimeout(renderPareto,30);if(g==="c"&&id==="tab")renderCliTab();}
+function renderPage(id){if(id==="visao"){renderMensal();renderDonut();renderRep();renderLinha();}else if(id==="clientes"){renderCliRanks();}else if(id==="produtos"){renderSG();renderMix();}else if(id==="insights"){renderInsights();}}
+function renderAll(){renderKPI();renderPage(cur);}
+populateF();renderAll();
+</script></body></html>
