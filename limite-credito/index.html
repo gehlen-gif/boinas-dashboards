@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grupos sem limite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a credit desk report, dense and exact
+   IDEA a pharmacy label / medicine box: page cut into flat coloured rectangles, a warning strip for overdue groups
+   PICTURE ranked bars of the largest groups by 12-month revenue, overdue ones marked pink with a warning tag
+   COLOUR white ground, emerald #00a86b block, pale pink #ffd6e0 for inadimplentes, black ink; night #04140d
+   TYPE Schibsted Grotesk 800 for titles and figures + Schibsted Grotesk text
+   LAYOUT laptop: emerald title block with KPIs, then bars (2/3) beside pink overdue panel (1/3), filters, table; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0a0f0c,#e9f5ef);--muted:light-dark(#4b5751,#9db3a8);--em:#00a86b;--emd:light-dark(#00804f,#3fd49b);--pk:light-dark(#ffd6e0,#4a1f2a);--pki:light-dark(#8a1233,#ffb3c4);--line:light-dark(#d9e2dd,#1d3a2d);--soft:light-dark(#f3f8f5,#0a2118);--bar:light-dark(#0a0f0c,#cfe9dc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--em);color:#04140d}
+.top h1{font-size:clamp(30px,4.2vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 10px;text-wrap:balance;max-width:24ch}
+.top p{margin:0;max-width:70ch;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:0;margin-top:24px;border-top:2px solid #04140d}
+.kpi{padding:12px 14px 4px 0}
+.kpi b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px}
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0;border-bottom:1px solid var(--line)}
+.split>section{padding:clamp(20px,3vw,36px) max(4vw,16px)}
+.alert{background:var(--pk);color:var(--ink)}
+h2{font-size:22px;line-height:1.15;letter-spacing:-.01em;margin:0 0 14px;font-weight:800}
+.bars{display:grid;gap:6px}
+.br{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) max-content;gap:10px;align-items:center;font-size:14px}
+.br .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.br .tr{height:18px;background:var(--soft)}
+.br .fl{height:100%;background:var(--bar)}
+.br.in .fl{background:#e0436b}
+.br .v{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;min-width:6.5em}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:0 6px;border-radius:3px;background:#e0436b;color:#fff;margin-left:6px;white-space:nowrap}
+.legend{font-size:14px;color:var(--muted);margin-top:10px}
+.olist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.olist li{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:2px 10px;padding-bottom:8px;border-bottom:1px solid color-mix(in srgb,var(--pki) 30%,transparent);font-size:14px}
+.olist .s{grid-column:1/-1;color:var(--pki);font-size:13px}
+.olist b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;align-items:end}
+label{display:grid;gap:4px;font-size:14px;font-weight:500}
+input,select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:9px 10px;min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--em);outline-offset:1px}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px}
+.chk input{width:20px;height:20px;min-height:0;accent-color:var(--em)}
+button{cursor:pointer;font-weight:700;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.ghost{background:transparent;color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:18px 0 10px}
+.cnt{font-size:15px;color:var(--muted)}
+.scroll{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--soft);font-weight:700;white-space:nowrap;cursor:pointer;user-select:none}
+th[data-k]:hover{color:var(--emd)}
+th.on::after{content:" ▾"}th.on.asc::after{content:" ▴"}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.neg{color:var(--pki);font-weight:700}
+tr.in td{background:var(--pk)}
+tr.in td:first-child{box-shadow:inset 4px 0 0 #e0436b}
+.gname{font-weight:700}
+.sub{display:block;color:var(--muted);font-size:13px}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted);max-width:90ch}
+.note b{color:var(--ink)}
+.toast{font-size:14px;color:var(--emd);min-height:1.5em}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.br{grid-template-columns:minmax(0,1fr) max-content}.br .tr{grid-column:1/-1;order:3}table{font-size:13px}th,td{padding:6px 5px}}
+@media(prefers-reduced-motion:no-preference){.br .fl{transition:width .4s ease}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+  <h1 id="title">Grupos de clientes sem limite de crédito disponível</h1>
+  <p id="lede">Carregando dados do Qlik…</p>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<div class="split">
+  <section>
+    <h2 id="barsH">Maiores grupos por faturamento comercial, últimos 12 meses</h2>
+    <div class="bars" id="bars"></div>
+    <div class="legend">Barras em rosa: grupo inadimplente. Respeita os filtros abaixo.</div>
+  </section>
+  <section class="alert">
+    <h2 id="alertH">Inadimplentes sem limite</h2>
+    <ul class="olist" id="olist"></ul>
+  </section>
+</div>
+
+<main class="band"><div class="wrap">
+  <h2>Filtrar e consultar</h2>
+  <div class="filters">
+    <label>Buscar grupo ou código<input id="q" type="search" placeholder="Ex.: Amazon, 1045337"></label>
+    <label>Vendedor responsável<select id="fRep"></select></label>
+    <label>Time<select id="fTime"></select></label>
+    <label>Segmento<select id="fSeg"></select></label>
+    <label>Tipo de limite<select id="fTipo"><option value="">Todos</option><option value="zero">Sem limite cadastrado</option><option value="esg">Limite esgotado (utilizado ≥ limite)</option></select></label>
+    <label>Situação<select id="fInad"><option value="">Todos</option><option value="1">Somente inadimplentes</option><option value="0">Somente adimplentes</option></select></label>
+    <label>Faturamento 12m mínimo (R$)<input id="fMin" type="number" inputmode="decimal" min="0" step="1000" placeholder="0"></label>
+    <input id="fPF" type="checkbox" hidden>
+    <div class="chk"><input id="fSemRep" type="checkbox"><label for="fSemRep" style="display:inline">Somente com vendedor</label></div>
+  </div>
+  <div class="bar2">
+    <span class="cnt" id="cnt"></span>
+    <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="reset">Limpar filtros</button><button id="copy">Copiar tabela filtrada</button></span>
+  </div>
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <div class="scroll"><table id="tb">
+    <thead><tr>
+      <th data-k="rk" class="n">#</th>
+      <th data-k="nome">Grupo de cliente</th>
+      <th data-k="fat" class="n">Fat. comercial 12m</th>
+      <th data-k="med" class="n">Média mês</th>
+      <th data-k="lim" class="n">Limite</th>
+      <th data-k="uti" class="n">Limite utilizado</th>
+      <th data-k="disp" class="n">Limite disponível</th>
+      <th data-k="venc" class="n">Vencido</th>
+      <th data-k="rep">Vendedor responsável</th>
+    </tr></thead>
+    <tbody id="tbody"></tbody>
+  </table></div>
+  <div class="pager"><span class="cnt" id="pg"></span><button class="ghost" id="prev">Anterior</button><button class="ghost" id="next">Próxima</button></div>
+
+  <h2 style="margin-top:36px">Como os números foram calculados</h2>
+  <p class="note"><b>Fonte:</b> app Qlik “Vendas Dellamed SAP”, com as mesmas fórmulas da pasta “Mapa da Carteira”, consultado em 26/11/2026. <b>Sem limite de crédito</b> = grupos com limite disponível zero ou negativo, ou seja, tanto os sem limite cadastrado quanto os que já consumiram todo o limite (ex.: Grupo Medical.com). Entram os que faturaram nos últimos 12 meses, têm financeiro ou carteira em aberto, ou estão inadimplentes. <b>Limite</b> = Limite Crédito do grupo. <b>Limite utilizado</b> = financeiro total em aberto mais carteira de pedidos. <b>Limite disponível</b> = limite menos utilizado. <b>Vencido</b> = financeiro vencido. <b>Faturamento comercial</b> = NF de venda menos NF de devolução, de 27/11/2025 a 26/11/2026; <b>média mês</b> = esse total dividido por 12. <b>Inadimplente</b> e <b>vendedor</b> vêm do cadastro do grupo e do representante atual. Ordenação padrão do maior para o menor faturamento 12m. Esta versão pública não inclui consumidores pessoa física do e-commerce.</p>
+</div></main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const brl2=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:2,maximumFractionDigits:2});
+const short=v=>{const a=Math.abs(v);if(a>=1e6)return 'R$ '+(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi';if(a>=1e3)return 'R$ '+(v/1e3).toLocaleString('pt-BR',{maximumFractionDigits:0})+' mil';return brl.format(v)};
+const nInt=v=>v.toLocaleString('pt-BR');
+let ALL=[],F=[],page=0,sortK='fat',asc=false;const PS=50;
+const isPF=r=>r.seg==='ECOMMERCE PF';
+
+function opts(sel,vals,lab){sel.innerHTML='<option value="">'+lab+'</option>'+vals.map(v=>'<option>'+esc(v)+'</option>').join('')}
+function split(s){return s?s.split(', ').filter(Boolean):[]}
+
+function apply(){
+  const q=$('q').value.trim().toLowerCase(),rep=$('fRep').value,tm=$('fTime').value,sg=$('fSeg').value,inad=$('fInad').value,mn=parseFloat($('fMin').value)||0,pf=$('fPF').checked,sr=$('fSemRep').checked,tp=$('fTipo').value;
+  F=ALL.filter(r=>(!q||r.nome.toLowerCase().includes(q)||r.cod.includes(q))&&(!rep||r.reps.includes(rep))&&(!tm||r.times.includes(tm))&&(!sg||r.segs.includes(sg))&&(inad===''||String(r.inad)===inad)&&(r.fat>=mn)&&(!pf||!isPF(r))&&(!sr||r.rep)&&(!tp||r.tipo===tp));
+  sortRows();page=0;render();
+}
+function sortRows(){
+  const k=sortK,d=asc?1:-1;
+  F.sort((a,b)=>{const x=a[k],y=b[k];if(typeof x==='string')return d*x.localeCompare(y,'pt-BR');return d*(x-y)});
+}
+function render(){
+  const n=F.length,fat=F.reduce((s,r)=>s+r.fat,0),ni=F.filter(r=>r.inad).length,uti=F.reduce((s,r)=>s+r.uti,0),venc=F.reduce((s,r)=>s+r.venc,0);
+  $('lede').textContent=nInt(n)+' grupos sem limite de crédito disponível ('+nInt(F.filter(r=>r.tipo==='zero').length)+' sem limite cadastrado e '+nInt(F.filter(r=>r.tipo==='esg').length)+' com limite esgotado) faturaram '+short(fat)+' nos últimos 12 meses e carregam '+short(uti)+' de limite utilizado. '+nInt(ni)+' estão inadimplentes.';
+  $('kpis').innerHTML=[[nInt(n),'grupos sem limite disponível'],[short(fat),'faturamento 12m'],[short(fat/12),'média por mês'],[short(uti),'limite utilizado'],[nInt(ni),'inadimplentes'],[short(venc),'vencido']].map(([b,s])=>'<div class="kpi"><b>'+esc(b)+'</b><span>'+esc(s)+'</span></div>').join('');
+  const top=[...F].sort((a,b)=>b.fat-a.fat).slice(0,12),mx=Math.max(1,...top.map(r=>r.fat));
+  $('bars').innerHTML=top.length?top.map(r=>'<div class="br'+(r.inad?' in':'')+'"><span class="nm" title="'+esc(r.nome)+'">'+esc(r.nome)+(r.inad?'<span class="tag">inadimplente</span>':'')+'</span><span class="tr"><span class="fl" style="display:block;width:'+(Math.max(0,r.fat)/mx*100).toFixed(1)+'%"></span></span><span class="v">'+esc(short(r.fat))+'</span></div>').join(''):'<p class="note">Nenhum grupo com esses filtros.</p>';
+  const ol=F.filter(r=>r.inad).sort((a,b)=>b.fat-a.fat);
+  $('alertH').textContent=nInt(ol.length)+' inadimplentes sem limite';
+  $('olist').innerHTML=ol.slice(0,8).map(r=>'<li><span class="gname">'+esc(r.nome)+'</span><b>'+esc(short(r.fat))+'</b><span class="s">Vencido '+esc(brl.format(r.venc))+' · '+esc(r.rep||'sem vendedor')+'</span></li>').join('')+(ol.length>8?'<li><span>e mais '+nInt(ol.length-8)+' na tabela (filtre por “Somente inadimplentes”)</span></li>':'')+(ol.length?'':'<li><span>Nenhum inadimplente com esses filtros.</span></li>');
+  $('cnt').textContent=nInt(n)+' grupos · ordenado por '+document.querySelector('th[data-k="'+sortK+'"]').textContent+(asc?' (crescente)':' (decrescente)');
+  const pages=Math.max(1,Math.ceil(n/PS));page=Math.min(page,pages-1);
+  const sl=F.slice(page*PS,page*PS+PS);
+  $('tbody').innerHTML=sl.map(r=>'<tr'+(r.inad?' class="in"':'')+'><td class="n">'+r.rk+'</td><td><span class="gname">'+esc(r.nome)+'</span>'+(r.inad?'<span class="tag">inadimplente</span>':'')+(r.tipo==='esg'?'<span class="tag" style="background:#0a0f0c">limite esgotado</span>':'')+'<span class="sub">'+esc(r.cod)+' · '+esc(r.seg||'sem segmento')+(r.ult?' · últ. fat. '+esc(r.ult):'')+'</span></td><td class="n">'+brl2.format(r.fat)+'</td><td class="n">'+brl2.format(r.med)+'</td><td class="n">'+brl2.format(r.lim)+'</td><td class="n" title="A receber '+esc(brl2.format(r.ar))+' + carteira '+esc(brl2.format(r.cart))+'">'+brl2.format(r.uti)+'</td><td class="n'+(r.disp<0?' neg':'')+'">'+brl2.format(r.disp)+'</td><td class="n'+(r.venc>0?' neg':'')+'">'+brl2.format(r.venc)+'</td><td>'+esc(r.rep||'—')+(r.time?'<span class="sub">'+esc(r.time)+'</span>':'')+'</td></tr>').join('')||'<tr><td colspan="9">Nenhum grupo encontrado. Ajuste ou limpe os filtros.</td></tr>';
+  $('pg').textContent='Página '+(page+1)+' de '+pages;
+  $('prev').disabled=page===0;$('next').disabled=page>=pages-1;
+  document.querySelectorAll('th[data-k]').forEach(th=>{th.classList.toggle('on',th.dataset.k===sortK);th.classList.toggle('asc',th.dataset.k===sortK&&asc)});
+}
+function boot(raw){
+  ALL=raw.map(a=>{const [cod,nome,fat,lim,ar,cart,venc,inad,rep,time,seg,ult]=a;const uti=ar+cart;return {cod,nome,fat,med:fat/12,ar,venc,cart,inad,rep,time,seg,ult,lim,uti,disp:lim-uti,tipo:lim>0?'esg':'zero',reps:split(rep),times:split(time),segs:split(seg)}});
+  ALL.sort((a,b)=>b.fat-a.fat);ALL.forEach((r,i)=>r.rk=i+1);
+  const uniq=k=>[...new Set(ALL.flatMap(r=>r[k]))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  opts($('fRep'),uniq('reps'),'Todos');opts($('fTime'),uniq('times'),'Todos');opts($('fSeg'),uniq('segs'),'Todos');
+  ['q','fMin'].forEach(id=>$(id).addEventListener('input',apply));
+  ['fRep','fTime','fSeg','fInad','fPF','fSemRep','fTipo'].forEach(id=>$(id).addEventListener('change',apply));
+  document.querySelectorAll('th[data-k]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;if(sortK===k)asc=!asc;else{sortK=k;asc=(k==='nome'||k==='rep'||k==='rk'||k==='disp')}sortRows();page=0;render()}));
+  $('prev').addEventListener('click',()=>{page--;render();$('tb').scrollIntoView({block:'start'})});
+  $('next').addEventListener('click',()=>{page++;render();$('tb').scrollIntoView({block:'start'})});
+  $('reset').addEventListener('click',()=>{$('q').value='';$('fMin').value='';['fRep','fTime','fSeg','fInad','fTipo'].forEach(id=>$(id).value='');$('fPF').checked=true;$('fSemRep').checked=false;sortK='fat';asc=false;apply()});
+  $('copy').addEventListener('click',async()=>{
+    const f=v=>v.toFixed(2).replace('.',',');
+    const lines=[['Código','Grupo','Tipo de limite','Inadimplente','Fat. comercial 12m','Média mês','Limite','Limite utilizado','Limite disponível','Vencido','Vendedor','Time','Segmento'].join('\t')].concat(F.map(r=>[r.cod,r.nome,r.tipo==='esg'?'Limite esgotado':'Sem limite cadastrado',r.inad?'Sim':'Não',f(r.fat),f(r.med),f(r.lim),f(r.uti),f(r.disp),f(r.venc),r.rep,r.time,r.seg].join('\t')));
+    try{await navigator.clipboard.writeText(lines.join('\n'));$('toast').textContent=nInt(F.length)+' linhas copiadas. Cole no Excel.'}catch(e){$('toast').textContent='Não foi possível copiar neste navegador.'}
+  });
+  apply();
+}
+fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(boot).catch(e=>{$('lede').textContent='Não foi possível carregar os dados ('+e.message+').'});
+}
+</script>
+</body>
+</html>
